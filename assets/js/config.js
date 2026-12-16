@@ -3,7 +3,7 @@
    उदाहरण: https://github.com/aaryanchiram/cgtet
 */
 window.CGTET_CONFIG = {
-  owner: "YOUR_GITHUB_USERNAME",
+  owner: "https://github.com/aaryanchiram/cgtet",
   repo: "cgtet",
   branch: "main",
   // यदि यह प्रोजेक्ट किसी repository के root में नहीं, subfolder में हो तो path लिखें.
