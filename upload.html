@@ -1,168 +1,154 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="hi">
 <head>
-<meta charset="UTF-8">
+<meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#123c35">
 <title>CGTET File Manager</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 <style>
-:root{--bg:#f4f6fa;--panel:#fff;--ink:#202534;--muted:#6d7483;--line:#e4e8ef;--brand:#315cba;--brand2:#eaf0ff;--danger:#c62828;--shadow:0 5px 22px #18243a12}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
-button,input,select{font:inherit}button{cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:9px;padding:9px 12px;font-weight:600}button:hover{background:#f2f5fa}button:disabled{opacity:.4;cursor:not-allowed}
-.primary{background:var(--brand);border-color:var(--brand);color:white}.primary:hover{background:#254b9e}.danger{color:var(--danger)}.hidden{display:none!important}
-header{background:#17243b;color:#fff;padding:15px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header h1{font-size:18px;margin:0}header small{color:#cbd5e5}
-main{max-width:1500px;margin:auto;padding:16px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:13px;box-shadow:var(--shadow);padding:14px;margin-bottom:14px}
-.login{max-width:600px;margin:8vh auto}.login h2{margin:0 0 8px}.muted{color:var(--muted)}.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.grow{flex:1}
-input[type=password],input[type=text],input[type=search]{border:1px solid var(--line);border-radius:9px;padding:10px 12px;min-width:0}
-#token{width:100%;margin:10px 0}.notice{background:#fff8e5;border:1px solid #f0dca5;border-radius:9px;padding:10px;color:#725514;font-size:13px}
-#status{padding:9px 12px;border-radius:9px;background:#eef2f7;color:#485266;margin:10px 0;white-space:pre-wrap}
-#status.ok{background:#e8f6ed;color:#176333}#status.err{background:#fff0f0;color:#a11d1d}
-.toolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap}.toolbar .spacer{flex:1}
-#selectionBar{position:sticky;top:0;z-index:10;background:#eaf0ff;border:1px solid #cbd8ff;border-radius:11px;padding:9px 10px;margin-bottom:12px;box-shadow:0 4px 14px #193b8315}
-#selectionBar strong{color:#214b9f}
-.breadcrumb{font-weight:650;overflow-wrap:anywhere}.crumb{border:0;background:transparent;color:var(--brand);padding:3px 5px}
-#items{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(190px,1fr))}
-#items.view-large{grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
-#items.view-medium{grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}
-#items.view-small{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
-.item{position:relative;border:1px solid var(--line);border-radius:12px;background:#fff;overflow:hidden;min-width:0;user-select:none;touch-action:pan-y;transition:.12s}
-.item:hover{border-color:#b7c8ed;box-shadow:0 4px 15px #1b376014}
-.item.selected{border:2px solid var(--brand);background:#f2f6ff;box-shadow:0 0 0 2px #315cba18}
-.thumb{height:145px;background:#f0f2f6;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
+:root{--g:#123c35;--g2:#1d594e;--bg:#f3f7f4;--line:#dce6df;--red:#b42318}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#20332c;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:var(--g);color:white;padding:16px max(16px,calc((100% - 1200px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}header b{font-size:20px}header small{display:block;color:#c9ded5}
+main{max-width:1200px;margin:22px auto;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:16px;box-shadow:0 3px 14px #183d2b0b}
+h2{font-size:18px;margin:0 0 12px}.muted{color:#687b72;font-size:13px;line-height:1.6}.row,.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.toolbar{margin:13px 0}
+input,select,textarea{padding:10px 11px;border:1px solid #cbd8d0;border-radius:8px;font:inherit}input[type=text],input[type=password],input[type=search]{flex:1;min-width:190px}
+button{border:0;border-radius:8px;background:var(--g);color:white;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer}button.secondary{background:#e8f1eb;color:var(--g)}button.danger{background:#fff0ee;color:var(--red)}button:disabled{opacity:.45;cursor:not-allowed}
+.hidden{display:none!important}.status{padding:10px 12px;border-radius:8px;background:#edf5ef;color:#244d39;font-size:13px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}.status.error{background:#fff0ee;color:#a1261d}.status.warn{background:#fff7e6;color:#78520b}
+.grid{display:grid;grid-template-columns:1fr 1.6fr;gap:16px;margin-top:16px}.folderlist{display:grid;gap:7px}.folderitem{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);padding:9px;border-radius:8px;flex-wrap:wrap}.open-folder{background:#edf4ef;color:var(--g);text-align:left;flex:1;min-width:110px}
+.file-actions{display:flex;gap:5px;flex-wrap:wrap}.file-actions button{padding:6px 8px;font-size:12px}
+.breadcrumb{font-size:13px;color:#52675d;overflow-wrap:anywhere}.progress{height:8px;background:#e7eee9;border-radius:20px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:#25845d;width:0;transition:width .2s}
+footer{text-align:center;color:#718078;font-size:12px;padding:20px}
+#fileArea{margin-top:16px}.fileToolbar{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:12px 0;padding:10px;background:#f8faf8;border:1px solid var(--line);border-radius:10px}
+#selectionToolbar{background:#eaf3ed;border-color:#b8d3c2;position:sticky;top:5px;z-index:8}
+#selectionToolbar strong{color:var(--g)}
+.spacer{flex:1}
+.viewBtn.active{background:var(--g);color:#fff}
+#fileGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+#fileGrid.view-large{grid-template-columns:repeat(auto-fill,minmax(235px,1fr))}
+#fileGrid.view-medium{grid-template-columns:repeat(auto-fill,minmax(175px,1fr))}
+#fileGrid.view-small{grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.fileCard{position:relative;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;min-width:0;user-select:none;touch-action:pan-y;transition:.12s}
+.fileCard:hover{border-color:#9ab9a5;box-shadow:0 4px 14px #123c3514}
+.fileCard.selected{border:2px solid var(--g2);background:#eef7f0;box-shadow:0 0 0 2px #1d594e18}
+.thumb{height:142px;background:#eef2ef;display:flex;align-items:center;justify-content:center;overflow:hidden;position:relative}
 .view-large .thumb{height:190px}.view-small .thumb{height:88px}
-.thumb img,.thumb canvas{width:100%;height:100%;object-fit:cover}.thumb .pdfcanvas{object-fit:contain;background:#fff}
-.fileicon{font-size:48px;color:#6c7890}.view-small .fileicon{font-size:34px}
-.iteminfo{padding:9px 10px}.filename{font-weight:650;overflow-wrap:anywhere;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.meta{font-size:11px;color:var(--muted);margin-top:5px}
-.pick{position:absolute;z-index:2;top:8px;left:8px;width:25px;height:25px;border-radius:7px;background:#fff;border:1px solid #c9d1df;display:grid;place-items:center;opacity:0;transition:.12s}
-.item:hover .pick,.selectmode .pick,.item.selected .pick{opacity:1}
-.pick input{margin:0;width:16px;height:16px;accent-color:var(--brand)}
-.item.selected .pick{background:var(--brand);border-color:var(--brand)}
-.item.selected .pick input{accent-color:white}
-.quick{position:absolute;right:7px;top:7px;display:flex;gap:4px;opacity:0}.item:hover .quick{opacity:1}.quick button{padding:5px 7px;background:#ffffffed}
-#items.list{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden}
-#items.list .item{display:flex;border:0;border-bottom:1px solid var(--line);border-radius:0;align-items:center}
-#items.list .thumb{width:74px;height:64px;flex:0 0 74px}
-#items.list .fileicon{font-size:28px}
-#items.list .iteminfo{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
-#items.list .filename{flex:1;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden}
-#items.list .meta{margin:0;min-width:110px}
-#items.list .quick{position:static;opacity:1;padding-right:8px}
-.empty{text-align:center;padding:40px 10px;color:var(--muted)}
-.viewbtn.active{background:var(--brand2);border-color:#b9caff;color:#214b9f}
-.modalback{position:fixed;inset:0;background:#10182899;z-index:50;display:grid;place-items:center;padding:16px}
-.modal{background:#fff;border-radius:14px;padding:18px;width:min(560px,100%);max-height:90vh;overflow:auto;box-shadow:0 15px 50px #0003}
-.modal h3{margin:0 0 12px}.modal input,.modal select{width:100%;margin:7px 0 12px}
-.progress{height:8px;background:#e8edf5;border-radius:20px;overflow:hidden;margin:9px 0}.progress>div{height:100%;width:0;background:var(--brand)}
-#previewBody{max-height:70vh;overflow:auto;text-align:center}#previewBody img{max-width:100%}#previewBody iframe{width:100%;height:65vh;border:0}
-@media(max-width:600px){main{padding:9px}.panel{padding:10px}#items{grid-template-columns:repeat(2,minmax(0,1fr))}#items.view-small{grid-template-columns:repeat(3,minmax(0,1fr))}.toolbar button{padding:8px 9px}.quick{opacity:1}.iteminfo{padding:7px}}
+.thumb img,.thumb canvas{width:100%;height:100%;object-fit:cover}
+.thumb .pdfCanvas{object-fit:contain;background:#fff}
+.fileIcon{font-size:49px;color:#60746a}.view-small .fileIcon{font-size:34px}
+.fileName{font-weight:650;padding:9px 10px 2px;overflow-wrap:anywhere;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.fileMeta{padding:0 10px 9px;font-size:11px;color:#718078}
+.pick{position:absolute;z-index:3;top:7px;left:7px;width:27px;height:27px;border-radius:7px;background:#ffffffed;border:1px solid #b9c9be;display:grid;place-items:center;opacity:0}
+.pick input{margin:0;width:17px;height:17px;accent-color:var(--g)}
+.fileCard:hover .pick,.selectMode .pick,.fileCard.selected .pick{opacity:1}
+.cardQuick{position:absolute;right:7px;top:7px;z-index:2;opacity:0}
+.fileCard:hover .cardQuick{opacity:1}.cardQuick button{padding:5px 8px;background:#ffffffed;color:var(--g);border:1px solid var(--line)}
+#fileGrid.view-small .fileName{font-size:12px;padding:7px 7px 2px}
+#fileGrid.view-small .fileMeta{padding:0 7px 7px}
+#fileGrid.list{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#fileGrid.list .fileCard{display:flex;align-items:center;border:0;border-bottom:1px solid var(--line);border-radius:0}
+#fileGrid.list .thumb{width:78px;height:64px;flex:0 0 78px}
+#fileGrid.list .fileIcon{font-size:29px}
+#fileGrid.list .fileName{flex:1;display:block;white-space:nowrap;text-overflow:ellipsis;overflow:hidden;padding:8px}
+#fileGrid.list .fileMeta{min-width:90px;padding:8px}
+#fileGrid.list .pick{opacity:1}
+.empty{text-align:center;padding:34px 10px;color:#718078;background:#fff;border:1px dashed var(--line);border-radius:10px}
+.modalBack{position:fixed;inset:0;background:#0d211bb3;z-index:30;display:grid;place-items:center;padding:14px}
+.modal{width:min(760px,100%);max-height:92vh;overflow:auto;background:#fff;border-radius:14px;padding:17px;box-shadow:0 15px 45px #0003}
+.modal h3{margin:0 0 12px}.modal input[type=text],.modal textarea{width:100%;margin:7px 0 12px}.modal textarea{height:58vh;font:13px/1.5 ui-monospace,monospace}
+#previewContent{max-height:72vh;overflow:auto;text-align:center}#previewContent img{max-width:100%}#previewContent iframe{width:100%;height:68vh;border:0}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:15px}.panel{padding:13px}#fileGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#fileGrid.view-small{grid-template-columns:repeat(3,minmax(0,1fr))}.fileCard .pick{opacity:1}.cardQuick{opacity:1}.fileToolbar button{padding:8px 10px}}
 </style>
 </head>
 <body>
-<header><div><h1>📁 CGTET File Manager</h1><small>GitHub repository: aaryanchiram / cgtet · main</small></div><div class="row"><span id="who" class="muted"></span><button id="logoutBtn" class="hidden">Logout</button></div></header>
+<header><div><b>📚 CGTET File Manager</b><small>aaryanchiram / cgtet · GitHub Token Login</small></div><button id="logoutBtn" class="secondary hidden" type="button">Logout</button></header>
 <main>
-<section id="loginPanel" class="panel login">
-<h2>GitHub से कनेक्ट करें</h2><p class="muted">Fine-grained Personal Access Token डालें। इसे केवल अपने निजी डिवाइस पर सेव करें।</p>
-<input id="token" type="password" placeholder="github_pat_..." autocomplete="off">
-<div class="row"><button id="showToken">Show</button><button id="loginBtn" class="primary">Login / Save Token</button></div>
-<div class="notice" style="margin-top:13px">Token permission: Repository <b>cgtet</b> → Contents: Read and write; Metadata: Read-only. Token browser LocalStorage में सेव होगा। यह XSS या साझा डिवाइस पर सुरक्षित नहीं है।</div>
+<section class="panel" id="loginPanel">
+<h2>🔐 GitHub Personal Access Token</h2>
+<p class="muted">Fine-grained Personal Access Token डालें। Token केवल इस ब्राउज़र के LocalStorage में सेव होगा। इसे किसी दूसरे व्यक्ति या सार्वजनिक डिवाइस पर न डालें।</p>
+<div class="row"><input id="tokenInput" type="password" autocomplete="off" placeholder="github_pat_..." aria-label="GitHub Token"><button id="showToken" class="secondary" type="button">दिखाएँ</button><button id="loginBtn" type="button">Login / Save Token</button></div>
+<div class="muted" style="margin-top:10px">Token Permission: Repository <b>cgtet</b> · Contents: Read and write · Metadata: Read-only</div>
+<div class="status" id="loginStatus">Token बनाने के लिए GitHub की Fine-grained Token Settings खोलें।</div>
+<p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub पर नया Fine-grained Token बनाएँ ↗</a></p>
 </section>
-<section id="manager" class="hidden">
-<div class="panel">
-<div class="toolbar">
-<button id="refreshBtn">↻ Refresh</button><button id="newFolderBtn">＋ New Folder</button><button id="uploadBtn" class="primary">⬆ Upload Files</button><input id="uploadInput" type="file" multiple hidden>
-<span class="spacer"></span>
-<button id="selectModeBtn">☑ Select</button><button id="selectAllBtn">Select All</button>
+<section class="panel hidden" id="managerPanel">
+<div class="row" style="justify-content:space-between"><div><h2>Repository File Manager</h2><div class="muted" id="accountInfo"></div></div><button id="refreshBtn" class="secondary" type="button">↻ Refresh</button></div>
+<div class="status" id="mainStatus">Repository लोड हो रही है…</div>
+<div class="toolbar"><button id="newFolderBtn" type="button">＋ नया फोल्डर</button><button id="uploadBtn" type="button">⬆ फाइल अपलोड</button><input id="fileInput" type="file" multiple hidden></div>
+<div class="muted">एक साथ कई फाइलें अपलोड कर सकते हैं। प्रति फाइल अधिकतम 50 MB। प्रत्येक फाइल GitHub पर अलग commit होगी।</div>
+<div class="progress"><span id="progressBar"></span></div><div class="muted" id="progressText"></div>
+<div class="grid">
+<div><h2>📁 Folders</h2><div class="breadcrumb" id="breadcrumb">/</div><div class="folderlist" id="folderList"></div></div>
+<div id="fileArea">
+<div class="row" style="justify-content:space-between"><h2>📄 Files</h2><span class="muted" id="itemCount"></span></div>
+<div class="fileToolbar"><button id="selectModeBtn" class="secondary" type="button">☑ Select</button><button id="selectAllBtn" class="secondary" type="button">Select All</button><input id="searchInput" type="search" placeholder="फाइल खोजें…" style="max-width:210px"><span class="spacer"></span><span class="muted">View:</span><button class="viewBtn secondary" data-view="large">Large</button><button class="viewBtn secondary active" data-view="medium">Medium</button><button class="viewBtn secondary" data-view="small">Small</button><button class="viewBtn secondary" data-view="list">List</button></div>
+<div id="selectionToolbar" class="fileToolbar hidden"><strong id="selectedCount">0 selected</strong><button id="editSelectedBtn" class="secondary" type="button">✎ Edit</button><button id="renameSelectedBtn" class="secondary" type="button">Rename</button><button id="copySelectedBtn" class="secondary" type="button">Copy</button><button id="moveSelectedBtn" class="secondary" type="button">Move</button><button id="deleteSelectedBtn" class="danger" type="button">Delete</button><span class="spacer"></span><button id="clearSelectedBtn" class="secondary" type="button">Cancel</button></div>
+<div id="fileGrid" class="view-medium"></div>
 </div>
-<div class="row" style="margin-top:12px"><div id="breadcrumb" class="breadcrumb grow">Repository</div><input id="search" type="search" placeholder="फाइल खोजें..." style="max-width:230px"></div>
-<div class="row" style="margin-top:12px"><span class="muted">View:</span>
-<button class="viewbtn" data-view="large">Large</button><button class="viewbtn active" data-view="medium">Medium</button><button class="viewbtn" data-view="small">Small</button><button class="viewbtn" data-view="list">List</button>
-<span class="spacer"></span><span id="itemCount" class="muted"></span></div>
 </div>
-<div id="selectionBar" class="toolbar hidden">
-<strong id="selectedCount">0 selected</strong>
-<button id="editBtn">✎ Edit</button><button id="renameBtn">Rename</button><button id="copyBtn">▣ Copy</button><button id="moveBtn">↪ Move</button><button id="deleteBtn" class="danger">🗑 Delete</button>
-<span class="spacer"></span><button id="clearSelectionBtn">Cancel</button>
-</div>
-<div id="status">GitHub से कनेक्ट करें।</div>
-<div id="items" class="view-medium"></div>
-<div class="panel muted" style="font-size:12px">टिप: मोबाइल पर किसी फाइल/फोल्डर को थोड़ी देर दबाकर रखें (long press) तो वह select होगा। कंप्यूटर पर checkbox या Select बटन का उपयोग करें। सामान्य tap/click से फाइल खुलेगी।</div>
 </section>
 </main>
+<footer>CGTET Digital Study Portal · निजी उपयोग के लिए</footer>
 <div id="modalHost"></div>
 <script>
-(()=> {
-'use strict';
-const OWNER='aaryanchiram', REPO='cgtet', BRANCH='main', STORE='cgtet_pat_file_manager';
-const API='https://api.github.com', RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+(() => {
+"use strict";
+const OWNER="aaryanchiram", REPO="cgtet", BRANCH="main";
+const API="https://api.github.com", KEY="cgtet_pat_file_manager";
+const MAX_FILE=50*1024*1024;
+const RAW=`https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
 const $=id=>document.getElementById(id);
-let token='',tree=[],current='',selected=new Set(),selectMode=false,view='medium',busy=false;
-if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
-function status(msg,type=''){ $('status').textContent=msg;$('status').className=type; }
-function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
-function enc(p){return p.split('/').map(encodeURIComponent).join('/');}
-async function api(path,opts={}){const r=await fetch(API+path,{...opts,headers:{Authorization:`Bearer ${token}`,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28',...(opts.headers||{})}});let d={};try{d=await r.json()}catch{}if(!r.ok){let m=d.message||`HTTP ${r.status}`;if(r.status===401)m='Token अमान्य या expire हो गया।';if(r.status===403)m='Permission/rate limit समस्या। Contents को Read and write दें।';if(r.status===404)m='Repository या file नहीं मिली। Repository/Branch जाँचें।';if(r.status===409)m='GitHub conflict: Refresh करके दोबारा प्रयास करें।';throw Error(m)}return d;}
-async function validate(){const me=await api('/user');const repo=await api(`/repos/${OWNER}/${REPO}`);if(repo.permissions&&!repo.permissions.push)throw Error('इस token में cgtet repository का write access नहीं है।');return me;}
-async function loadTree(){status('Repository files लोड हो रही हैं…');const d=await api(`/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`);if(d.truncated)status('ध्यान दें: GitHub tree response truncated है।','err');tree=(d.tree||[]).filter(x=>x.type==='blob'&&x.path!=='');selected.clear();render();status(`लोड हो गया: ${tree.length} tracked files`,'ok');}
-function currentEntries(){const prefix=current?current+'/':'';const dirs=new Map(),files=[];for(const f of tree){if(!f.path.startsWith(prefix))continue;const rest=f.path.slice(prefix.length);if(!rest)continue;const slash=rest.indexOf('/');if(slash>=0){const name=rest.slice(0,slash),p=prefix+name+'/';if(!dirs.has(p))dirs.set(p,{type:'dir',path:p.slice(0,-1),name});}else files.push({type:'file',path:f.path,name:rest,size:f.size||0,sha:f.sha});}return [...dirs.values(),...files].sort((a,b)=>a.type===b.type?a.name.localeCompare(b.name):a.type==='dir'?-1:1);}
-function fmtSize(n){if(n<1024)return n+' B';if(n<1048576)return (n/1024).toFixed(1)+' KB';return (n/1048576).toFixed(1)+' MB';}
-function iconFor(name){const e=name.split('.').pop().toLowerCase();if(['pdf'].includes(e))return '📕';if(['jpg','jpeg','png','gif','webp','svg','bmp'].includes(e))return '🖼️';if(['mp4','webm','mov'].includes(e))return '🎬';if(['mp3','wav','ogg'].includes(e))return '🎵';if(['zip','rar','7z','tar','gz'].includes(e))return '🗜️';if(['html','htm'].includes(e))return '🌐';if(['js','css','php','json','xml'].includes(e))return '📜';if(['doc','docx'].includes(e))return '📝';if(['xls','xlsx','csv'].includes(e))return '📊';return '📄';}
-function isImage(n){return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(n)}
-function isPdf(n){return /\.pdf$/i.test(n)}
-function thumbMarkup(it){if(it.type==='dir')return '<div class="fileicon">📁</div>';if(isImage(it.name))return `<img loading="lazy" src="${RAW+enc(it.path)}" alt="">`;return `<div class="fileicon">${iconFor(it.name)}</div>`;}
-function render(){const box=$('items');box.className=view==='list'?'list':'view-'+view;box.innerHTML='';let entries=currentEntries();const q=$('search').value.trim().toLowerCase();if(q)entries=entries.filter(x=>x.name.toLowerCase().includes(q));$('itemCount').textContent=`${entries.length} items`;const prefix=current?current+'/':'';$('breadcrumb').innerHTML=`<button class="crumb" data-path="">🏠 Repository</button>`+(current?current.split('/').map((s,i,a)=>{const p=a.slice(0,i+1).join('/');return ` / <button class="crumb" data-path="${esc(p)}">${esc(s)}</button>`}).join(''):'');$('breadcrumb').querySelectorAll('[data-path]').forEach(b=>b.onclick=()=>{current=b.dataset.path;selected.clear();render();});
-if(!entries.length){box.innerHTML='<div class="empty">इस folder में कोई file/folder नहीं है।</div>';updateSelection();return;}
-for(const it of entries){const div=document.createElement('div');div.className='item'+(selected.has(it.path)?' selected':'');div.dataset.path=it.path;const size=it.type==='dir'?'Folder':fmtSize(it.size);div.innerHTML=`<label class="pick" title="Select"><input type="checkbox" ${selected.has(it.path)?'checked':''}></label><div class="thumb">${thumbMarkup(it)}</div><div class="iteminfo"><div class="filename" title="${esc(it.name)}">${esc(it.name)}</div><div class="meta">${size}</div></div><div class="quick"><button title="Rename" data-act="rename">✎</button></div>`;
-const cb=div.querySelector('.pick input');cb.onchange=()=>toggle(it.path,cb.checked);
-let pressTimer=null,longDone=false;div.addEventListener('pointerdown',e=>{if(e.target.closest('button,input,label'))return;longDone=false;pressTimer=setTimeout(()=>{longDone=true;toggle(it.path,true);},480);});['pointerup','pointerleave','pointercancel'].forEach(ev=>div.addEventListener(ev,()=>clearTimeout(pressTimer)));
-div.addEventListener('click',e=>{if(e.target.closest('button,input,label'))return;if(longDone){e.preventDefault();return;}if(selectMode){toggle(it.path,!selected.has(it.path));return;}if(it.type==='dir'){current=it.path;selected.clear();render();}else openFile(it);});
-div.querySelector('[data-act=rename]').onclick=()=>{selected.clear();selected.add(it.path);updateSelection();renameSelected();};
-box.appendChild(div);if(isPdf(it.name))renderPdfThumb(div.querySelector('.thumb'),it.path);}
-updateSelection();}
-function toggle(path,on){if(on)selected.add(path);else selected.delete(path);const el=[...$('items').children].find(x=>x.dataset.path===path);if(el){el.classList.toggle('selected',on);const c=el.querySelector('input');if(c)c.checked=on;}updateSelection();}
-function updateSelection(){const n=selected.size;$('selectionBar').classList.toggle('hidden',n===0);$('selectedCount').textContent=`${n} selected`;$('renameBtn').disabled=n!==1;$('editBtn').disabled=n!==1;$('copyBtn').disabled=n===0;$('moveBtn').disabled=n===0;$('deleteBtn').disabled=n===0;$('selectAllBtn').textContent=n?'Select All':'Select All';$('items').classList.toggle('selectmode',selectMode);}
-function setView(v){view=v;document.querySelectorAll('.viewbtn').forEach(b=>b.classList.toggle('active',b.dataset.view===v));render();}
-function modal(title,body,submitText,fn){$('modalHost').innerHTML=`<div class="modalback"><div class="modal"><h3>${title}</h3>${body}<div class="row" style="justify-content:flex-end"><button id="modalCancel">Cancel</button><button id="modalOk" class="primary">${submitText}</button></div></div></div>`;$('modalCancel').onclick=()=>$('modalHost').innerHTML='';$('modalOk').onclick=async()=>{try{await fn();$('modalHost').innerHTML='';}catch(e){status(e.message,'err');}};}
-function clearSelection(){selected.clear();selectMode=false;$('selectModeBtn').textContent='☑ Select';render();}
-function getSelected(){return [...selected];}
-async function getFile(path){const d=await api(`/repos/${OWNER}/${REPO}/contents/${enc(path)}?ref=${BRANCH}`);let content=d.content||'';if(!content&&d.sha){const b=await api(`/repos/${OWNER}/${REPO}/git/blobs/${d.sha}`);content=b.content||'';}return {sha:d.sha,content:content.replace(/\n/g,''),name:d.name};}
-async function putFile(path,content,message,sha){const body={message,content,branch:BRANCH};if(sha)body.sha=sha;return api(`/repos/${OWNER}/${REPO}/contents/${enc(path)}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});}
-async function deleteFile(path,sha,message='Delete '+path){return api(`/repos/${OWNER}/${REPO}/contents/${enc(path)}`,{method:'DELETE',headers:{'Content-Type':'application/json'},body:JSON.stringify({message,sha,branch:BRANCH})});}
-function b64(bytes){let bin='';const chunk=0x8000;for(let i=0;i<bytes.length;i+=chunk)bin+=String.fromCharCode(...bytes.subarray(i,i+chunk));return btoa(bin);}
-function askPath(title,label,initial,fn){modal(title,`<label>${label}</label><input id="modalPath" type="text" value="${esc(initial)}" placeholder="folder/file.ext">`,'Save',()=>{const p=$('modalPath').value.trim().replace(/^\/+|\/+$/g,'');if(!p)throw Error('Path खाली है।');return fn(p);});}
-async function editSelected(){
-const paths=getSelected();if(paths.length!==1)return;const path=paths[0];
-if(/\.(png|jpe?g|gif|webp|bmp|svg|pdf|mp4|webm|mov|mp3|wav|zip|rar|7z)$/i.test(path)){alert('यह binary/media file है। केवल text/code files Edit की जा सकती हैं।');return;}
-const f=await getFile(path);let textValue='';
-try{textValue=new TextDecoder('utf-8').decode(Uint8Array.from(atob(f.content),c=>c.charCodeAt(0)));}catch(e){throw Error('इस file को text के रूप में नहीं पढ़ सके।');}
-modal('Edit: '+esc(path),'<textarea id="editContent" style="width:100%;height:55vh;border:1px solid #d7dce5;border-radius:9px;padding:10px;font:13px/1.5 ui-monospace,monospace"></textarea>','Save',async()=>{
-const value=$('editContent').value;const encoded=b64(new TextEncoder().encode(value));await putFile(path,encoded,'Edit '+path,f.sha);clearSelection();await loadTree();
-});
-$('editContent').value=textValue;
-}
-async function renameSelected(){const paths=getSelected();if(paths.length!==1)return;const old=paths[0],base=old.split('/').pop();askPath('Rename','नया नाम',base,async name=>{const dest=(old.includes('/')?old.slice(0,old.lastIndexOf('/')+1):'')+name;if(dest===old)return;const isDir=tree.some(x=>x.path.startsWith(old+'/'));const sources=isDir?tree.filter(x=>x.path.startsWith(old+'/')).map(x=>x.path):[old];for(const src of sources){const rel=isDir?src.slice(old.length):'';const target=dest+rel;const f=await getFile(src);await putFile(target,f.content,'Rename '+src,null);}for(const src of [...sources].sort((a,b)=>b.length-a.length)){const f=await getFile(src);await deleteFile(src,f.sha,'Remove old path after rename '+src);}clearSelection();await loadTree();});}
-async function copySelected(){const paths=getSelected();if(!paths.length)return;askPath('Copy','Destination folder path (या नया नाम)',current||'',async dest=>{await copyMove(paths,dest,false);clearSelection();await loadTree();});}
-async function moveSelected(){const paths=getSelected();if(!paths.length)return;askPath('Move','Destination folder path',current||'',async dest=>{await copyMove(paths,dest,true);clearSelection();await loadTree();});}
-async function copyMove(paths,dest,move){let done=0;for(const p of paths){const isDir=tree.some(x=>x.path.startsWith(p+'/'));const srcs=isDir?tree.filter(x=>x.path.startsWith(p+'/')).map(x=>x.path):[p];for(const src of srcs){const rel=isDir?src.slice(p.length+1):src.split('/').pop();const target=(dest?dest.replace(/\/+$/,'')+'/':'')+(isDir?p.split('/').pop()+'/'+rel:rel);const f=await getFile(src);let oldSha=null;try{oldSha=(await api(`/repos/${OWNER}/${REPO}/contents/${enc(target)}?ref=${BRANCH}`)).sha;}catch{}await putFile(target,f.content,`${move?'Move':'Copy'} ${src} to ${target}`,oldSha);done++;status(`${move?'Moving':'Copying'}… ${done}/${srcs.length}`);}if(move){for(const src of srcs){const f=await getFile(src);await deleteFile(src,f.sha,'Move '+src);}}} }
-async function movePaths(paths,dest,message){for(const p of paths){const f=await getFile(p);const target=dest;await putFile(target,f.content,`${message} ${p}`,null);await deleteFile(p,f.sha,`${message} ${p}`);}}
-async function deleteSelected(){const paths=getSelected();if(!paths.length)return;if(!confirm(`${paths.length} selected item(s) delete करें? यह GitHub repository से हटेंगे।`))return;for(const p of paths){const isDir=tree.some(x=>x.path.startsWith(p+'/'));const srcs=isDir?tree.filter(x=>x.path.startsWith(p+'/')).map(x=>x.path).sort((a,b)=>b.length-a.length):[p];for(const src of srcs){const f=await getFile(src);await deleteFile(src,f.sha);}}clearSelection();await loadTree();}
-function createFolder(){askPath('New Folder','Folder path',current?current+'/New Folder':'New Folder',async p=>{const path=p.replace(/\/+$/,'')+'/.gitkeep';await putFile(path,btoa(''),'Create folder '+p);await loadTree();});}
-async function uploadFiles(files){if(!files.length)return;let i=0;for(const file of files){if(file.size>50*1024*1024)throw Error(file.name+' 50MB से बड़ी है।');const path=(current?current+'/':'')+file.name;let sha=null;try{sha=(await api(`/repos/${OWNER}/${REPO}/contents/${enc(path)}?ref=${BRANCH}`)).sha;if(!confirm(`${file.name} पहले से मौजूद है। Replace करें?`)){continue;}}catch(e){if(!e.message.startsWith('Repository या file नहीं मिली'))throw e;}const data=b64(new Uint8Array(await file.arrayBuffer()));await putFile(path,data,'Upload '+path,sha);i++;status(`Uploading… ${i}/${files.length}: ${file.name}`);}await loadTree();}
-async function renderPdfThumb(el,path){try{if(!window.pdfjsLib)return;const pdf=await pdfjsLib.getDocument({url:RAW+enc(path)}).promise;const page=await pdf.getPage(1);const vp=page.getViewport({scale:0.55});const canvas=document.createElement('canvas');canvas.className='pdfcanvas';canvas.width=vp.width;canvas.height=vp.height;el.innerHTML='';el.appendChild(canvas);await page.render({canvasContext:canvas.getContext('2d'),viewport:vp}).promise;}catch(e){/* fallback file icon remains */}}
-function openFile(it){const url=RAW+enc(it.path);if(isImage(it.name)){modal(esc(it.name),`<div id="previewBody"><img src="${url}" alt=""></div>`,'Close',async()=>{});$('modalOk').onclick=()=>$('modalHost').innerHTML='';}else if(isPdf(it.name)){modal(esc(it.name),`<div id="previewBody"><iframe src="https://docs.google.com/gview?embedded=1&url=${encodeURIComponent(url)}"></iframe></div>`,'Close',async()=>{});$('modalOk').onclick=()=>$('modalHost').innerHTML='';}else window.open(url,'_blank','noopener');}
-$('showToken').onclick=()=>{$('token').type=$('token').type==='password'?'text':'password';};
-$('loginBtn').onclick=async()=>{token=$('token').value.trim();if(!token)return alert('GitHub token डालें।');$('loginBtn').disabled=true;try{const me=await validate();localStorage.setItem(STORE,token);$('who').textContent='@'+me.login;$('loginPanel').classList.add('hidden');$('manager').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');await loadTree();}catch(e){status(e.message,'err');alert(e.message);}finally{$('loginBtn').disabled=false;}};
-$('logoutBtn').onclick=()=>{localStorage.removeItem(STORE);token='';tree=[];selected.clear();$('manager').classList.add('hidden');$('loginPanel').classList.remove('hidden');$('logoutBtn').classList.add('hidden');$('token').value='';};
-$('refreshBtn').onclick=()=>loadTree().catch(e=>status(e.message,'err'));
-$('newFolderBtn').onclick=createFolder;$('uploadBtn').onclick=()=>$('uploadInput').click();
-$('uploadInput').onchange=async e=>{try{await uploadFiles([...e.target.files]);}catch(err){status(err.message,'err');}e.target.value='';};
-$('selectModeBtn').onclick=()=>{selectMode=!selectMode;$('selectModeBtn').textContent=selectMode?'✕ Exit Select':'☑ Select';$('items').classList.toggle('selectmode',selectMode);};
-$('selectAllBtn').onclick=()=>{const entries=currentEntries();const all=entries.every(x=>selected.has(x.path));entries.forEach(x=>all?selected.delete(x.path):selected.add(x.path));render();};
-$('editBtn').onclick=()=>editSelected().catch(e=>status(e.message,'err'));$('renameBtn').onclick=renameSelected;$('copyBtn').onclick=copySelected;$('moveBtn').onclick=moveSelected;$('deleteBtn').onclick=()=>deleteSelected().catch(e=>status(e.message,'err'));$('clearSelectionBtn').onclick=clearSelection;
-$('search').oninput=render;document.querySelectorAll('.viewbtn').forEach(b=>b.onclick=()=>setView(b.dataset.view));
-const saved=localStorage.getItem(STORE);if(saved){token=saved;validate().then(async me=>{$('who').textContent='@'+me.login;$('loginPanel').classList.add('hidden');$('manager').classList.remove('hidden');$('logoutBtn').classList.remove('hidden');await loadTree();}).catch(e=>{localStorage.removeItem(STORE);token='';status('Saved token काम नहीं कर रहा: '+e.message,'err');});}
+let token="",tree=[],currentPath="",selected=new Set(),selectMode=false,view="medium",longPressed=false;
+if(window.pdfjsLib)pdfjsLib.GlobalWorkerOptions.workerSrc="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+function message(id,text,type=""){const e=$(id);e.className="status "+type;e.textContent=text;}
+function encPath(p){return p.split("/").map(encodeURIComponent).join("/");}
+function safeName(s){return String(s).replace(/[\\:*?"<>|]/g,"_").trim();}
+function sizeText(n){return n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB";}
+function progress(done,total,label){$("progressBar").style.width=(total?done/total*100:0)+"%";$("progressText").textContent=label||"";}
+function headers(){return {"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"};}
+async function api(path,options={}){const r=await fetch(API+path,{...options,headers:{...headers(),...(options.headers||{})}});let d={};try{d=await r.json();}catch(e){}if(!r.ok){if(r.status===401)throw new Error("Token अमान्य या Expired है। नया Token बनाएँ।");if(r.status===403)throw new Error("Permission नहीं मिली। Fine-grained Token में cgtet Repository और Contents: Read and write जाँचें। "+(d.message||""));if(r.status===404)throw new Error("Repository या फाइल नहीं मिली (404)। Repository/Branch जाँचें।");if(r.status===409)throw new Error("GitHub में Conflict हुआ। Refresh करके फिर प्रयास करें।");throw new Error(d.message||("GitHub API Error "+r.status));}return d;}
+function bytesToB64(bytes){let bin="";for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(bin);}
+async function getFile(path){const info=await api(`/repos/${OWNER}/${REPO}/contents/${encPath(path)}?ref=${encodeURIComponent(BRANCH)}`);if(info.type!=="file")throw new Error("यह फाइल नहीं है: "+path);let content=info.content;if(!content){const blob=await api(`/repos/${OWNER}/${REPO}/git/blobs/${info.sha}`);content=blob.content;}if(!content)throw new Error("GitHub से फाइल का डेटा नहीं मिला: "+path);return {info,content:content.replace(/\s/g,"")};}
+async function putFile(path,content,msg,sha){const body={message:msg,content,branch:BRANCH};if(sha)body.sha=sha;return api(`/repos/${OWNER}/${REPO}/contents/${encPath(path)}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});}
+async function removeFile(path,sha,msg){return api(`/repos/${OWNER}/${REPO}/contents/${encPath(path)}`,{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:msg||("Delete "+path),sha,branch:BRANCH})});}
+async function exists(path){try{await api(`/repos/${OWNER}/${REPO}/contents/${encPath(path)}?ref=${encodeURIComponent(BRANCH)}`);return true;}catch(e){if(e.message.startsWith("Repository या फाइल नहीं मिली"))return false;throw e;}}
+async function validateAndOpen(){const me=await api("/user");const repo=await api(`/repos/${OWNER}/${REPO}`);if(repo.permissions&&!repo.permissions.push)throw new Error("इस GitHub खाते को cgtet Repository में Write access नहीं है।");$("accountInfo").textContent="Login: "+me.login+" · "+OWNER+"/"+REPO+" · "+BRANCH;$("loginPanel").classList.add("hidden");$("managerPanel").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");await loadRepository();}
+async function login(){const entered=$("tokenInput").value.trim();if(entered)token=entered;if(!token){message("loginStatus","पहले Personal Access Token डालें।","error");return;}$("loginBtn").disabled=true;message("loginStatus","Token जाँचा जा रहा है…");try{await validateAndOpen();localStorage.setItem(KEY,token);$("tokenInput").value="";message("mainStatus","Login सफल। Token इस ब्राउज़र में सेव है।");}catch(e){token="";message("loginStatus","Login असफल: "+e.message,"error");}finally{$("loginBtn").disabled=false;}}
+function logout(){if(!confirm("इस ब्राउज़र से सेव Token हटाना है?"))return;token="";tree=[];currentPath="";selected.clear();localStorage.removeItem(KEY);$("managerPanel").classList.add("hidden");$("logoutBtn").classList.add("hidden");$("loginPanel").classList.remove("hidden");message("loginStatus","Token इस ब्राउज़र से हटा दिया गया।");}
+async function loadRepository(){try{message("mainStatus","Repository फाइलें लोड हो रही हैं…");const d=await api(`/repos/${OWNER}/${REPO}/git/trees/${encodeURIComponent(BRANCH)}?recursive=1`);if(d.truncated)throw new Error("Repository बहुत बड़ी है; GitHub ने सूची अधूरी दी।");tree=(d.tree||[]).filter(x=>x.type==="blob");selected.clear();if(currentPath&&!tree.some(x=>x.path.startsWith(currentPath+"/")))currentPath="";render();message("mainStatus","Repository लोड हो गई। कुल "+tree.length+" फाइलें।");}catch(e){message("mainStatus",e.message,"error");}}
+function actionButton(label,action,fn){const b=document.createElement("button");b.type="button";b.textContent=label;b.className=action==="delete"?"danger":"secondary";b.onclick=fn;return b;}
+function isImage(n){return /\.(png|jpe?g|gif|webp|bmp|svg)$/i.test(n);}
+function isPdf(n){return /\.pdf$/i.test(n);}
+function fileIcon(n){const e=n.split(".").pop().toLowerCase();if(isPdf(n))return "📕";if(isImage(n))return "🖼️";if(/\.(mp4|webm|mov)$/i.test(n))return "🎬";if(/\.(mp3|wav|ogg)$/i.test(n))return "🎵";if(/\.(zip|rar|7z|tar|gz)$/i.test(n))return "🗜️";if(/\.(html?|php)$/i.test(n))return "🌐";if(/\.(js|css|json|xml)$/i.test(n))return "📜";if(/\.(docx?)$/i.test(n))return "📝";if(/\.(xlsx?|csv)$/i.test(n))return "📊";return "📄";}
+function currentItems(){const prefix=currentPath?currentPath+"/":"";const dirs=new Map(),files=[];tree.forEach(x=>{if(!x.path.startsWith(prefix))return;const rest=x.path.slice(prefix.length);if(!rest)return;const i=rest.indexOf("/");if(i>=0){const name=rest.slice(0,i),path=prefix+name;if(!dirs.has(path))dirs.set(path,{type:"folder",path,name});}else files.push({type:"file",path:x.path,name:rest,size:x.size||0,sha:x.sha});});return [...dirs.values(),...files].sort((a,b)=>a.type===b.type?a.name.localeCompare(b.name):a.type==="folder"?-1:1);}
+function render(){renderFolders();renderFiles();}
+function renderFolders(){const prefix=currentPath?currentPath+"/":"";const dirs=new Set();tree.forEach(x=>{if(!x.path.startsWith(prefix))return;const rest=x.path.slice(prefix.length),i=rest.indexOf("/");if(i>=0)dirs.add(rest.slice(0,i));});$("breadcrumb").textContent="/"+currentPath;const fl=$("folderList");fl.innerHTML="";if(currentPath){const up=document.createElement("button");up.className="secondary";up.textContent="⬆ ऊपर जाएँ";up.onclick=()=>{currentPath=currentPath.split("/").slice(0,-1).join("/");selected.clear();render();};fl.append(up);} [...dirs].sort().forEach(name=>{const path=prefix+name,wrap=document.createElement("div");wrap.className="folderitem";const open=document.createElement("button");open.className="open-folder";open.textContent="📁 "+name;open.onclick=()=>{currentPath=path;selected.clear();render();};const acts=document.createElement("div");acts.className="file-actions";[["Rename","rename"],["Copy","copy"],["Move","move"],["Delete","delete"]].forEach(([label,a])=>acts.append(actionButton(label,a,()=>folderAction(a,path))));wrap.append(open,acts);fl.append(wrap);});if(!dirs.size&&!currentPath)fl.textContent="कोई folder नहीं मिला।";}
+function renderFiles(){const box=$("fileGrid");box.className=view==="list"?"list":"view-"+view;box.classList.toggle("selectMode",selectMode);box.innerHTML="";let items=currentItems().filter(x=>x.type==="file");const q=$("searchInput").value.trim().toLowerCase();if(q)items=items.filter(x=>x.name.toLowerCase().includes(q));$("itemCount").textContent=items.length+" फाइलें";items.forEach(it=>{const card=document.createElement("div");card.className="fileCard"+(selected.has(it.path)?" selected":"");card.dataset.path=it.path;const pick=document.createElement("label");pick.className="pick";const cb=document.createElement("input");cb.type="checkbox";cb.checked=selected.has(it.path);cb.setAttribute("aria-label","Select "+it.name);cb.onchange=()=>toggleSelected(it.path,cb.checked);pick.append(cb);const thumb=document.createElement("div");thumb.className="thumb";if(isImage(it.name)){const img=document.createElement("img");img.loading="lazy";img.src=RAW+encPath(it.path);img.alt=it.name;img.onerror=()=>{thumb.innerHTML='<div class="fileIcon">🖼️</div>';};thumb.append(img);}else{const icon=document.createElement("div");icon.className="fileIcon";icon.textContent=fileIcon(it.name);thumb.append(icon);}const quick=document.createElement("div");quick.className="cardQuick";quick.append(actionButton("✎","rename",()=>{selected.clear();selected.add(it.path);updateSelection();renameSelected();}));const name=document.createElement("div");name.className="fileName";name.textContent=it.name;name.title=it.name;const meta=document.createElement("div");meta.className="fileMeta";meta.textContent=sizeText(it.size);card.append(pick,thumb,quick,name,meta);let timer=null,moved=false;card.addEventListener("pointerdown",e=>{if(e.target.closest("button,label,input"))return;moved=false;timer=setTimeout(()=>{moved=true;toggleSelected(it.path,true);},500);});["pointerup","pointerleave","pointercancel"].forEach(ev=>card.addEventListener(ev,()=>clearTimeout(timer)));card.addEventListener("click",e=>{if(e.target.closest("button,label,input"))return;if(moved){e.preventDefault();return;}if(selectMode){toggleSelected(it.path,!selected.has(it.path));return;}openFile(it);});box.append(card);if(isPdf(it.name))renderPdfThumbnail(thumb,it.path);});if(!items.length)box.innerHTML='<div class="empty">इस फोल्डर में कोई फाइल नहीं मिली।</div>';updateSelection();}
+function toggleSelected(path,on){if(on)selected.add(path);else selected.delete(path);const card=[...$("fileGrid").children].find(x=>x.dataset.path===path);if(card){card.classList.toggle("selected",on);const cb=card.querySelector("input");if(cb)cb.checked=on;}updateSelection();}
+function updateSelection(){const n=selected.size;$("selectionToolbar").classList.toggle("hidden",n===0);$("selectedCount").textContent=n+" selected";$("renameSelectedBtn").disabled=n!==1;$("editSelectedBtn").disabled=n!==1;$("copySelectedBtn").disabled=n===0;$("moveSelectedBtn").disabled=n===0;$("deleteSelectedBtn").disabled=n===0;$("fileGrid").classList.toggle("selectMode",selectMode);}
+function clearSelection(){selected.clear();selectMode=false;$("selectModeBtn").textContent="☑ Select";renderFiles();}
+function setView(v){view=v;document.querySelectorAll(".viewBtn").forEach(b=>b.classList.toggle("active",b.dataset.view===v));renderFiles();}
+async function renderPdfThumbnail(el,path){try{if(!window.pdfjsLib)return;const pdf=await pdfjsLib.getDocument({url:RAW+encPath(path)}).promise;const page=await pdf.getPage(1);const vp=page.getViewport({scale:.55});const canvas=document.createElement("canvas");canvas.className="pdfCanvas";canvas.width=vp.width;canvas.height=vp.height;el.innerHTML="";el.append(canvas);await page.render({canvasContext:canvas.getContext("2d"),viewport:vp}).promise;}catch(e){/* PDF icon fallback */}}
+function showModal(title,body,buttonLabel,handler){$("modalHost").innerHTML=`<div class="modalBack"><div class="modal"><h3>${title}</h3>${body}<div class="row" style="justify-content:flex-end"><button id="modalCancel" class="secondary">Cancel</button><button id="modalOk">${buttonLabel}</button></div></div></div>`;$("modalCancel").onclick=()=>$("modalHost").innerHTML="";$("modalOk").onclick=async()=>{const b=$("modalOk");b.disabled=true;try{await handler();$("modalHost").innerHTML="";}catch(e){message("mainStatus",e.message,"error");b.disabled=false;}};}
+function askText(title,label,value,handler){showModal(title,`<label>${label}</label><input id="modalInput" type="text" value="${String(value).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}">`,"Save",()=>{const v=$("modalInput").value.trim();if(!v)throw new Error("नाम खाली नहीं हो सकता।");return handler(v);});}
+async function openFile(it){const url=RAW+encPath(it.path);if(isImage(it.name)){showModal(it.name,`<div id="previewContent"><img src="${url}" alt=""></div>`,"Close",async()=>{});$("modalOk").onclick=()=>$("modalHost").innerHTML="";}else if(isPdf(it.name)){showModal(it.name,`<div id="previewContent"><iframe src="${url}"></iframe></div>`,"Close",async()=>{});$("modalOk").onclick=()=>$("modalHost").innerHTML="";}else if(/\.(txt|md|html?|css|js|json|xml|php|csv|ya?ml)$/i.test(it.name)){try{const f=await getFile(it.path);const decoded=new TextDecoder().decode(Uint8Array.from(atob(f.content),c=>c.charCodeAt(0)));showModal("Edit: "+it.name,'<textarea id="editArea" spellcheck="false"></textarea>',"Save",async()=>{const value=$("editArea").value;await putFile(it.path,bytesToB64(new TextEncoder().encode(value)),"Edit "+it.path,f.info.sha);await loadRepository();});$("editArea").value=decoded;}catch(e){message("mainStatus",e.message,"error");}}else window.open(url,"_blank","noopener");}
+async function editSelected(){const paths=[...selected];if(paths.length!==1)return;const path=paths[0],name=path.split("/").pop();if(!/\.(txt|md|html?|css|js|json|xml|php|csv|ya?ml)$/i.test(name)){alert("Edit केवल Text/Code files के लिए उपलब्ध है।");return;}await openFile({path,name});}
+function selectedPaths(){return [...selected];}
+async function renameSelected(){const paths=selectedPaths();if(paths.length!==1)return;const old=paths[0],base=old.split("/").pop();askText("Rename","नया नाम लिखें",base,async name=>{const dest=(old.includes("/")?old.slice(0,old.lastIndexOf("/")+1):"")+safeName(name);if(dest===old)return;if(await exists(dest))throw new Error("इस नाम की फाइल पहले से मौजूद है।");const f=await getFile(old);await putFile(dest,f.content,"Rename "+old);await removeFile(old,f.info.sha,"Rename "+old);clearSelection();await loadRepository();});}
+async function bulkCopyMove(move){const paths=selectedPaths();if(!paths.length)return;askText(move?"Move files":"Copy files","Destination folder path (खाली नहीं; root के लिए / लिखें)",currentPath||"/",async input=>{const dest=input==="/"?"":input.replace(/^\/+|\/+$/g,"");for(let i=0;i<paths.length;i++){const src=paths[i],name=src.split("/").pop(),target=(dest?dest+"/":"")+name;if(target===src)continue;if(await exists(target))throw new Error("Destination में पहले से मौजूद है: "+target);const f=await getFile(src);await putFile(target,f.content,(move?"Move ":"Copy ")+src);if(move)await removeFile(src,f.info.sha,"Move "+src);progress(i+1,paths.length,(i+1)+"/"+paths.length+" files processed");}clearSelection();await loadRepository();});}
+async function deleteSelected(){const paths=selectedPaths();if(!paths.length)return;if(!confirm(paths.length+" selected file(s) स्थायी रूप से delete करें?"))return;for(let i=0;i<paths.length;i++){const f=await getFile(paths[i]);await removeFile(paths[i],f.info.sha,"Delete "+paths[i]);progress(i+1,paths.length,(i+1)+"/"+paths.length+" files deleted");}clearSelection();await loadRepository();}
+async function fileAction(action,path){selected.clear();selected.add(path);updateSelection();if(action==="rename")return renameSelected();if(action==="copy")return bulkCopyMove(false);if(action==="move")return bulkCopyMove(true);if(action==="delete")return deleteSelected();}
+async function folderAction(action,path){try{const members=tree.filter(x=>x.path.startsWith(path+"/"));if(!members.length)throw new Error("फोल्डर खाली है या उसमें tracked फाइल नहीं है।");if(action==="delete"&&!confirm(path+" के अंदर की "+members.length+" फाइलें स्थायी रूप से हटेंगी।"))return;let dest="";if(action!=="delete"){const parent=path.split("/").slice(0,-1).join("/"),name=path.split("/").pop();dest=prompt("नया Folder Path लिखें:",(parent?parent+"/":"")+(action==="rename"?name:name+"-copy"));if(!dest)return;dest=dest.trim().replace(/^\/+|\/+$/g,"");if(!dest||dest===path)return;if(tree.some(x=>x.path===dest||x.path.startsWith(dest+"/")))throw new Error("यह फोल्डर/Path पहले से मौजूद है।");if(dest.startsWith(path+"/"))throw new Error("फोल्डर को अपने ही अंदर Move/Copy नहीं कर सकते।");}
+for(let i=0;i<members.length;i++){const item=members[i];if(action==="delete"){const f=await getFile(item.path);await removeFile(item.path,f.info.sha,"Delete folder "+path);}else{const src=await getFile(item.path),relative=item.path.slice(path.length+1);await putFile(dest+"/"+relative,src.content,action+" folder "+path);if(action!=="copy")await removeFile(item.path,src.info.sha,"Move folder "+path);}progress(i+1,members.length,(i+1)+"/"+members.length+" files processed");}await loadRepository();message("mainStatus","Folder "+action+" सफल: "+path);}catch(e){message("mainStatus",e.message,"error");}}
+async function createFolder(){const name=prompt("नए फोल्डर का नाम लिखें:");if(!name)return;const clean=safeName(name).replace(/^\/+|\/+$/g,"");if(!clean||clean.includes("/")){message("mainStatus","एक ही फोल्डर का नाम लिखें।","error");return;}const path=(currentPath?currentPath+"/":"")+clean+"/.gitkeep";try{if(await exists(path))throw new Error("फोल्डर पहले से मौजूद है।");await putFile(path,btoa("\n"),"Create folder "+clean);await loadRepository();}catch(e){message("mainStatus",e.message,"error");}}
+async function uploadFiles(list){const files=Array.from(list||[]);if(!files.length)return;let done=0,failed=0;for(const file of files){const path=(currentPath?currentPath+"/":"")+safeName(file.name);try{if(file.size>MAX_FILE)throw new Error("50 MB से बड़ी फाइल समर्थित नहीं है।");let sha;if(await exists(path)){if(!confirm(file.name+" पहले से है। Replace करें?")){done++;continue;}sha=(await api(`/repos/${OWNER}/${REPO}/contents/${encPath(path)}?ref=${encodeURIComponent(BRANCH)}`)).sha;}const bytes=new Uint8Array(await file.arrayBuffer());await putFile(path,bytesToB64(bytes),"Upload "+path,sha);done++;progress(done,files.length,done+"/"+files.length+" अपलोड हुईं");}catch(e){failed++;message("mainStatus",file.name+": "+e.message,"error");}}$("fileInput").value="";await loadRepository();message("mainStatus","अपलोड पूरा। सफल: "+done+" · असफल: "+failed,failed?"warn":"");}
+$("loginBtn").onclick=login;$("showToken").onclick=()=>{$("tokenInput").type=$("tokenInput").type==="password"?"text":"password";};$("logoutBtn").onclick=logout;$("refreshBtn").onclick=loadRepository;$("newFolderBtn").onclick=createFolder;$("uploadBtn").onclick=()=>$("fileInput").click();$("fileInput").onchange=e=>uploadFiles(e.target.files);
+$("selectModeBtn").onclick=()=>{selectMode=!selectMode;$("selectModeBtn").textContent=selectMode?"✕ Exit Select":"☑ Select";$("fileGrid").classList.toggle("selectMode",selectMode);};
+$("selectAllBtn").onclick=()=>{const visible=currentItems().filter(x=>x.type==="file");const q=$("searchInput").value.trim().toLowerCase();const items=q?visible.filter(x=>x.name.toLowerCase().includes(q)):visible;const all=items.length>0&&items.every(x=>selected.has(x.path));items.forEach(x=>all?selected.delete(x.path):selected.add(x.path));renderFiles();};
+$("editSelectedBtn").onclick=()=>editSelected().catch(e=>message("mainStatus",e.message,"error"));$("renameSelectedBtn").onclick=renameSelected;$("copySelectedBtn").onclick=()=>bulkCopyMove(false);$("moveSelectedBtn").onclick=()=>bulkCopyMove(true);$("deleteSelectedBtn").onclick=deleteSelected;$("clearSelectedBtn").onclick=clearSelection;
+$("searchInput").oninput=renderFiles;document.querySelectorAll(".viewBtn").forEach(b=>b.onclick=()=>setView(b.dataset.view));
+try{const saved=localStorage.getItem(KEY);if(saved){token=saved;$("loginPanel").classList.add("hidden");$("managerPanel").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");validateAndOpen().catch(e=>{token="";localStorage.removeItem(KEY);$("managerPanel").classList.add("hidden");$("logoutBtn").classList.add("hidden");$("loginPanel").classList.remove("hidden");message("loginStatus","सेव Token काम नहीं कर रहा: "+e.message,"error");});}}catch(e){message("loginStatus","Browser LocalStorage उपलब्ध नहीं है।","error");}
 })();
 </script>
-</body></html>
+</body>
+</html>
