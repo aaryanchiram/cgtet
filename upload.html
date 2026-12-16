@@ -6,215 +6,631 @@
 <meta name="theme-color" content="#123c35">
 <title>CGTET File Manager</title>
 <style>
-:root{--g:#123c35;--g2:#1d594e;--bg:#f3f7f4;--line:#dce6df;--red:#b42318}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#20332c;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
-header{background:var(--g);color:white;padding:16px max(16px,calc((100% - 1100px)/2));display:flex;justify-content:space-between;align-items:center;gap:12px}header b{font-size:20px}header small{display:block;color:#c9ded5}
-main{max-width:1100px;margin:22px auto;padding:0 14px}.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:16px;box-shadow:0 3px 14px #183d2b0b}
-h2{font-size:18px;margin:0 0 12px}.muted{color:#687b72;font-size:13px;line-height:1.6}.row,.toolbar{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.toolbar{margin:13px 0}
-input{padding:10px 11px;border:1px solid #cbd8d0;border-radius:8px;font:inherit;min-width:0}input[type=text],input[type=password]{flex:1;min-width:210px}
-button{border:0;border-radius:8px;background:var(--g);color:white;padding:10px 13px;font:inherit;font-weight:650;cursor:pointer}button.secondary{background:#e8f1eb;color:var(--g)}button.danger{background:#fff0ee;color:var(--red)}button:disabled{opacity:.5;cursor:not-allowed}
-.hidden{display:none!important}.status{padding:10px 12px;border-radius:8px;background:#edf5ef;color:#244d39;font-size:13px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}.status.error{background:#fff0ee;color:#a1261d}.status.warn{background:#fff7e6;color:#78520b}
-.grid{display:grid;grid-template-columns:1fr 1.3fr;gap:16px;margin-top:16px}.folderlist{display:grid;gap:7px}.folderitem{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);padding:9px;border-radius:8px;flex-wrap:wrap}.open-folder{background:#edf4ef;color:var(--g);text-align:left;flex:1;min-width:110px}
+:root{--green:#123c35;--green2:#1d594e;--bg:#f4f7f5;--line:#dce5df;--red:#b42318}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:#20332c;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{background:var(--green);color:#fff;padding:16px max(16px,calc((100% - 1100px)/2));display:flex;align-items:center;justify-content:space-between;gap:12px}
+header b{font-size:20px}header small{display:block;color:#c9ded5}
+main{max-width:1100px;margin:22px auto;padding:0 14px}
+.panel{background:#fff;border:1px solid var(--line);border-radius:14px;padding:17px;margin-bottom:16px;box-shadow:0 3px 14px #183d2b0b}
+h2{font-size:18px;margin:0 0 12px}.muted{color:#687b72;font-size:13px;line-height:1.6}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.row>*{max-width:100%}
+input{padding:10px 11px;border:1px solid #cbd8d0;border-radius:8px;font:inherit;min-width:0}
+input[type=text]{flex:1;min-width:210px}
+button{border:0;border-radius:8px;background:var(--green);color:#fff;padding:10px 13px;font-weight:650;cursor:pointer;font:inherit}
+button.secondary{background:#e8f1eb;color:var(--green)}button.danger{background:#fff0ee;color:var(--red)}
+button:disabled{opacity:.5;cursor:not-allowed}
+.hidden{display:none!important}
+.status{padding:10px 12px;border-radius:8px;background:#edf5ef;color:#244d39;font-size:13px;margin-top:10px;white-space:pre-wrap;overflow-wrap:anywhere}
+.status.error{background:#fff0ee;color:#a1261d}.status.warn{background:#fff7e6;color:#78520b}
+.grid{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}.folderlist{display:grid;gap:7px}
+.folderitem{display:flex;justify-content:space-between;align-items:center;gap:8px;border:1px solid var(--line);padding:9px;border-radius:8px;flex-wrap:wrap}
+.folderitem .open-folder{background:#edf4ef;color:var(--green);text-align:left;flex:1;min-width:110px}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid #edf0ed;font-size:13px;vertical-align:middle}th{color:#63756b}
 .file-actions{display:flex;gap:5px;flex-wrap:wrap}.file-actions button{padding:6px 8px;font-size:12px}
-table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:10px 7px;border-bottom:1px solid #edf0ed;font-size:13px;vertical-align:middle}th{color:#63756b}.breadcrumb{font-size:13px;color:#52675d;overflow-wrap:anywhere}
+.breadcrumb{font-size:13px;color:#52675d;overflow-wrap:anywhere}
 .progress{height:8px;background:#e7eee9;border-radius:20px;overflow:hidden;margin-top:8px}.progress span{display:block;height:100%;background:#25845d;width:0;transition:width .2s}
 footer{text-align:center;color:#718078;font-size:12px;padding:20px}
-@media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:15px}.panel{padding:13px}table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{border:1px solid var(--line);border-radius:9px;margin:9px 0;padding:7px}td{border:0;padding:5px}td:first-child{font-weight:700}}
+@media(max-width:760px){.grid{grid-template-columns:1fr}header{padding:15px}main{margin:14px auto}.panel{padding:13px}table,tbody,tr,td{display:block;width:100%}thead{display:none}tr{border:1px solid var(--line);border-radius:9px;margin:9px 0;padding:7px}td{border:0;padding:5px}td:first-child{font-weight:700}}
 </style>
 </head>
 <body>
-<header><div><b>📚 CGTET File Manager</b><small>aaryanchiram / cgtet · GitHub Token Login</small></div><button id="logoutBtn" class="secondary hidden" type="button">Logout</button></header>
+<header>
+ <div><b>📚 CGTET File Manager</b><small>aaryanchiram / cgtet</small></div>
+ <button id="logoutBtn" class="secondary hidden" type="button">Logout</button>
+</header>
 <main>
 <section class="panel" id="loginPanel">
-<h2>🔐 GitHub Personal Access Token</h2>
-<p class="muted">Fine-grained Personal Access Token डालें। Token केवल इस ब्राउज़र के LocalStorage में सेव होगा। इसे किसी दूसरे व्यक्ति या सार्वजनिक डिवाइस पर न डालें।</p>
-<div class="row"><input id="tokenInput" type="password" autocomplete="off" placeholder="github_pat_..." aria-label="GitHub Token"><button id="showToken" class="secondary" type="button">दिखाएँ</button><button id="loginBtn" type="button">Login / Save Token</button></div>
-<div class="muted" style="margin-top:10px">Token Permission: Repository <b>cgtet</b> · Contents: Read and write · Metadata: Read-only</div>
-<div class="status" id="loginStatus">Token बनाने के लिए GitHub की Fine-grained Token Settings खोलें।</div>
-<p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub पर नया Fine-grained Token बनाएँ ↗</a></p>
+ <h2>🔐 GitHub Login</h2>
+ <p class="muted">GitHub App का Client ID डालकर Device Login करें। Client ID सार्वजनिक होता है। Client Secret या Private Key यहाँ न डालें। इस पेज को केवल अपने निजी डिवाइस पर इस्तेमाल करें।</p>
+ <div class="row">
+  <input id="clientId" type="text" autocomplete="off" placeholder="GitHub App Client ID">
+  <button id="startLogin" type="button">Login with GitHub</button>
+ </div>
+ <div id="deviceBox" class="hidden">
+  <p><b>GitHub Verification Code:</b></p>
+  <div class="row">
+   <input id="userCode" readonly aria-label="Verification code">
+   <button id="copyCode" class="secondary" type="button">कोड कॉपी करें</button>
+   <button id="verifyBtn" type="button">GitHub पर खोलें</button>
+  </div>
+  <p class="muted">GitHub पेज पर कोड दर्ज करके App को अनुमति दें। इस पेज को बंद न करें।</p>
+ </div>
+ <div id="loginStatus" class="status">शुरू करने से पहले GitHub App में Device Flow चालू और Contents permission Read and write होना चाहिए।</div>
 </section>
+
 <section class="panel hidden" id="managerPanel">
-<div class="row" style="justify-content:space-between"><div><h2>Repository File Manager</h2><div class="muted" id="accountInfo"></div></div><button id="refreshBtn" class="secondary" type="button">↻ Refresh</button></div>
-<div class="status" id="mainStatus">Repository लोड हो रही है…</div>
-<div class="toolbar"><button id="newFolderBtn" type="button">＋ नया फोल्डर</button><button id="uploadBtn" type="button">⬆ फाइल अपलोड</button><input id="fileInput" type="file" multiple hidden></div>
-<div class="muted">एक साथ कई फाइलें अपलोड कर सकते हैं। प्रति फाइल अधिकतम 50 MB। प्रत्येक फाइल GitHub पर अलग commit होगी।</div>
-<div class="progress"><span id="progressBar"></span></div><div class="muted" id="progressText"></div>
-<div class="grid"><div><h2>📁 Folders</h2><div class="breadcrumb" id="breadcrumb">/</div><div class="folderlist" id="folderList"></div></div>
-<div><h2>📄 Files</h2><div style="overflow-x:auto"><table><thead><tr><th>नाम</th><th>आकार</th><th>कार्य</th></tr></thead><tbody id="fileList"></tbody></table></div></div></div>
+ <div class="row" style="justify-content:space-between">
+  <div><h2>Repository File Manager</h2><div class="muted" id="accountInfo">Connected</div></div>
+  <button id="refreshBtn" class="secondary" type="button">↻ Refresh</button>
+ </div>
+ <div class="status" id="mainStatus">Repository लोड हो रही है…</div>
+ <div class="toolbar">
+  <button id="newFolderBtn" type="button">＋ नया फोल्डर</button>
+  <button id="uploadBtn" type="button">⬆ फाइल अपलोड</button>
+  <input id="fileInput" type="file" multiple hidden>
+ </div>
+ <div class="muted">एक साथ कई फाइलें चुनें। फाइल अपलोड GitHub पर commit होगी। बड़ी फाइलों के लिए GitHub की सीमा लागू होगी।</div>
+ <div class="progress"><span id="progressBar"></span></div>
+ <div class="muted" id="progressText"></div>
+ <div class="grid" style="margin-top:16px">
+  <div>
+   <h2>📁 Folders</h2>
+   <div class="breadcrumb" id="breadcrumb">/</div>
+   <div class="folderlist" id="folderList"></div>
+  </div>
+  <div>
+   <h2>📄 Files</h2>
+   <div style="overflow-x:auto"><table><thead><tr><th>नाम</th><th>आकार</th><th>कार्य</th></tr></thead><tbody id="fileList"></tbody></table></div>
+  </div>
+ </div>
 </section>
 </main>
-<footer>CGTET Digital Study Portal · निजी उपयोग के लिए</footer>
+<footer>CGTET Digital Study Portal · GitHub Repository Manager</footer>
+
 <script>
 (() => {
 "use strict";
-const OWNER="aaryanchiram", REPO="cgtet", BRANCH="main";
-const API="https://api.github.com", KEY="cgtet_pat_file_manager";
-const MAX_FILE=50*1024*1024;
-const $=id=>document.getElementById(id);
-let token="", tree=[], currentPath="", busy=false;
 
-function message(id,text,type=""){const e=$(id);e.className="status "+type;e.textContent=text;}
-function encPath(p){return p.split("/").map(encodeURIComponent).join("/");}
-function safeName(s){return String(s).replace(/[\\:*?"<>|]/g,"_").trim();}
-function sizeText(n){return n<1024?n+" B":n<1048576?(n/1024).toFixed(1)+" KB":(n/1048576).toFixed(1)+" MB";}
-function progress(done,total,label){$("progressBar").style.width=(total?done/total*100:0)+"%";$("progressText").textContent=label||"";}
-function headers(){return {"Accept":"application/vnd.github+json","Authorization":"Bearer "+token,"X-GitHub-Api-Version":"2022-11-28"};}
-async function api(path,options={}){
- const r=await fetch(API+path,{...options,headers:{...headers(),...(options.headers||{})}});
- let d={};try{d=await r.json();}catch(e){}
- if(!r.ok){
-  if(r.status===401)throw new Error("Token अमान्य या Expired है। नया Token बनाएँ।");
-  if(r.status===403)throw new Error("Permission नहीं मिली। Fine-grained Token में cgtet Repository और Contents: Read and write जाँचें। "+(d.message||""));
-  if(r.status===404)throw new Error("Repository या फाइल नहीं मिली (404)। Repository/Branch जाँचें।");
-  if(r.status===409)throw new Error("GitHub में Conflict हुआ। Refresh करके फिर प्रयास करें।");
-  throw new Error(d.message||("GitHub API Error "+r.status));
+const OWNER = "aaryanchiram";
+const REPO = "cgtet";
+const BRANCH = "main";
+const API = "https://api.github.com";
+const DEVICE_URL = "https://github.com/login/device";
+const SESSION_KEY = "cgtet_file_manager_session";
+const MAX_UPLOAD_BYTES = 50 * 1024 * 1024;
+
+const $ = id => document.getElementById(id);
+let accessToken = "";
+let refreshToken = "";
+let tokenExpiresAt = 0;
+let tree = [];
+let currentPath = "";
+let loginInProgress = false;
+
+function showLoginMessage(message, type = "") {
+ const el = $("loginStatus");
+ el.className = "status " + type;
+ el.textContent = message;
+}
+function showMainMessage(message, type = "") {
+ const el = $("mainStatus");
+ el.className = "status " + type;
+ el.textContent = message;
+}
+function encodePath(path) {
+ return path.split("/").map(encodeURIComponent).join("/");
+}
+function apiHeaders() {
+ return {
+  "Accept": "application/vnd.github+json",
+  "Authorization": "Bearer " + accessToken,
+  "X-GitHub-Api-Version": "2022-11-28"
+ };
+}
+function base64FromBytes(bytes) {
+ let binary = "";
+ const chunkSize = 0x8000;
+ for (let i = 0; i < bytes.length; i += chunkSize) {
+  binary += String.fromCharCode(...bytes.subarray(i, i + chunkSize));
  }
- return d;
+ return btoa(binary);
 }
-function bytesToB64(bytes){let bin="";for(let i=0;i<bytes.length;i+=0x8000)bin+=String.fromCharCode(...bytes.subarray(i,i+0x8000));return btoa(bin);}
-async function getFile(path){
- const info=await api(`/repos/${OWNER}/${REPO}/contents/${encPath(path)}?ref=${encodeURIComponent(BRANCH)}`);
- if(info.type!=="file")throw new Error("यह फाइल नहीं है: "+path);
- let content=info.content;
- if(!content){const blob=await api(`/repos/${OWNER}/${REPO}/git/blobs/${info.sha}`);content=blob.content;}
- if(!content)throw new Error("GitHub से फाइल का डेटा नहीं मिला: "+path);
- return {info,content:content.replace(/\s/g,"")};
+function bytesFromBase64(base64) {
+ const clean = String(base64 || "").replace(/\s/g, "");
+ const binary = atob(clean);
+ const bytes = new Uint8Array(binary.length);
+ for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+ return bytes;
 }
-async function putFile(path,content,msg,sha){
- const body={message:msg,content,branch:BRANCH};if(sha)body.sha=sha;
- return api(`/repos/${OWNER}/${REPO}/contents/${encPath(path)}`,{method:"PUT",headers:{"Content-Type":"application/json"},body:JSON.stringify(body)});
+function readableSize(bytes) {
+ if (bytes < 1024) return bytes + " B";
+ if (bytes < 1048576) return (bytes / 1024).toFixed(1) + " KB";
+ return (bytes / 1048576).toFixed(1) + " MB";
 }
-async function removeFile(path,sha,msg){return api(`/repos/${OWNER}/${REPO}/contents/${encPath(path)}`,{method:"DELETE",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:msg||("Delete "+path),sha,branch:BRANCH})});}
-async function exists(path){
- try{await api(`/repos/${OWNER}/${REPO}/contents/${encPath(path)}?ref=${encodeURIComponent(BRANCH)}`);return true;}
- catch(e){if(e.message.startsWith("Repository या फाइल नहीं मिली"))return false;throw e;}
+function cleanName(name) {
+ return String(name).replace(/[\\:*?"<>|]/g, "_").trim();
 }
-async function validateAndOpen(){
- const me=await api("/user");
- const repo=await api(`/repos/${OWNER}/${REPO}`);
- if(repo.permissions && !repo.permissions.push)throw new Error("इस GitHub खाते को cgtet Repository में Write access नहीं है।");
- $("accountInfo").textContent="Login: "+me.login+" · "+OWNER+"/"+REPO+" · "+BRANCH;
- $("loginPanel").classList.add("hidden");$("managerPanel").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");
+function updateProgress(done, total, message) {
+ $("progressBar").style.width = (total ? (done / total) * 100 : 0) + "%";
+ $("progressText").textContent = message || "";
+}
+function saveSession() {
+ // Persistent browser storage avoids asking for login on every visit.
+ // Use this page only on a private, trusted device.
+ localStorage.setItem(SESSION_KEY, JSON.stringify({
+  accessToken,
+  refreshToken,
+  tokenExpiresAt,
+  clientId: $("clientId").value.trim()
+ }));
+}
+function restoreSession() {
+ try {
+  const saved = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+  if (!saved) return;
+  accessToken = saved.accessToken || "";
+  refreshToken = saved.refreshToken || "";
+  tokenExpiresAt = saved.tokenExpiresAt || 0;
+  $("clientId").value = saved.clientId || "";
+ } catch (error) {
+  localStorage.removeItem(SESSION_KEY);
+ }
+}
+function logout() {
+ accessToken = "";
+ refreshToken = "";
+ tokenExpiresAt = 0;
+ tree = [];
+ currentPath = "";
+ localStorage.removeItem(SESSION_KEY);
+ $("managerPanel").classList.add("hidden");
+ $("loginPanel").classList.remove("hidden");
+ $("logoutBtn").classList.add("hidden");
+ $("deviceBox").classList.add("hidden");
+ showLoginMessage("आप Logout हो गए हैं।");
+}
+async function oauthPost(url, params) {
+ let response;
+ try {
+  response = await fetch(url, {
+   method: "POST",
+   headers: {
+    "Accept": "application/json",
+    "Content-Type": "application/x-www-form-urlencoded;charset=UTF-8"
+   },
+   body: new URLSearchParams(params)
+  });
+ } catch (error) {
+  throw new Error("GitHub OAuth सर्वर से कनेक्शन नहीं हुआ। ब्राउज़र में CORS/Network समस्या हो सकती है: " + error.message);
+ }
+ let data;
+ try { data = await response.json(); }
+ catch (error) { throw new Error("GitHub से सही JSON जवाब नहीं मिला (HTTP " + response.status + ")."); }
+ if (!response.ok || data.error) {
+  const code = data.error || ("HTTP " + response.status);
+  const description = data.error_description || data.message || "";
+  throw new Error(code + (description ? ": " + description : ""));
+ }
+ return data;
+}
+async function refreshAccessToken() {
+ if (!refreshToken) return false;
+ const data = await oauthPost("https://github.com/login/oauth/access_token", {
+  client_id: $("clientId").value.trim(),
+  grant_type: "refresh_token",
+  refresh_token: refreshToken
+ });
+ accessToken = data.access_token || "";
+ refreshToken = data.refresh_token || "";
+ tokenExpiresAt = Date.now() + (Number(data.expires_in || 28800) * 1000);
+ if (!accessToken) throw new Error("GitHub ने नया Access Token नहीं दिया।");
+ saveSession();
+ return true;
+}
+async function ensureValidToken() {
+ if (!accessToken) throw new Error("GitHub Login आवश्यक है।");
+ if (tokenExpiresAt && Date.now() >= tokenExpiresAt - 60000) {
+  if (!await refreshAccessToken()) {
+   logout();
+   throw new Error("Login समाप्त हो गया। कृपया दोबारा Login करें।");
+  }
+ }
+}
+async function githubApi(path, options = {}) {
+ await ensureValidToken();
+ let response;
+ try {
+  response = await fetch(API + path, {
+   ...options,
+   headers: { ...apiHeaders(), ...(options.headers || {}) }
+  });
+ } catch (error) {
+  throw new Error("GitHub API से कनेक्शन नहीं हुआ: " + error.message);
+ }
+ let data = {};
+ try { data = await response.json(); } catch (error) {}
+ if (!response.ok) {
+  if (response.status === 401) {
+   logout();
+   throw new Error("GitHub Login समाप्त/अमान्य है। दोबारा Login करें।");
+  }
+  if (response.status === 403) {
+   throw new Error("GitHub ने अनुमति नहीं दी। App Installation, Contents: Read and write permission और Repository access जाँचें। " + (data.message || ""));
+  }
+  throw new Error(data.message || ("GitHub API Error: HTTP " + response.status));
+ }
+ return data;
+}
+
+async function startDeviceLogin() {
+ if (loginInProgress) return;
+ const clientId = $("clientId").value.trim();
+ if (!clientId) {
+  showLoginMessage("पहले GitHub App का Client ID भरें।", "error");
+  $("clientId").focus();
+  return;
+ }
+ loginInProgress = true;
+ $("startLogin").disabled = true;
+ $("deviceBox").classList.add("hidden");
+ showLoginMessage("GitHub से Login Code माँगा जा रहा है…");
+ try {
+  // GitHub App Device Flow: do not add OAuth App scopes here.
+  const device = await oauthPost("https://github.com/login/device/code", {
+   client_id: clientId
+  });
+  if (!device.device_code || !device.user_code) {
+   throw new Error("GitHub ने Device Code नहीं भेजा। App में Enable Device Flow जाँचें।");
+  }
+
+  $("deviceBox").classList.remove("hidden");
+  $("userCode").value = device.user_code;
+  $("verifyBtn").onclick = () => window.open(device.verification_uri || DEVICE_URL, "_blank", "noopener,noreferrer");
+  $("copyCode").onclick = async () => {
+   try {
+    await navigator.clipboard.writeText(device.user_code);
+    showLoginMessage("Verification Code कॉपी हो गया।");
+   } catch (error) {
+    $("userCode").focus();
+    $("userCode").select();
+    showLoginMessage("कोड चुन लिया गया है। Copy दबाकर कॉपी करें।");
+   }
+  };
+  showLoginMessage("GitHub पर कोड दर्ज करके CGTET File Manager को अनुमति दें। इस पेज को खुला रखें।");
+
+  let intervalSeconds = Number(device.interval || 5);
+  const expiresAt = Date.now() + (Number(device.expires_in || 900) * 1000);
+
+  while (Date.now() < expiresAt) {
+   await new Promise(resolve => setTimeout(resolve, intervalSeconds * 1000));
+   let result;
+   try {
+    result = await oauthPost("https://github.com/login/oauth/access_token", {
+     client_id: clientId,
+     device_code: device.device_code,
+     grant_type: "urn:ietf:params:oauth:grant-type:device_code"
+    });
+   } catch (error) {
+    const message = error.message.toLowerCase();
+    if (message.includes("authorization_pending")) continue;
+    if (message.includes("slow_down")) {
+     intervalSeconds += 5;
+     continue;
+    }
+    if (message.includes("expired_token")) throw new Error("Verification Code की अवधि समाप्त हो गई। फिर से Login करें।");
+    if (message.includes("access_denied")) throw new Error("आपने GitHub पर अनुमति रद्द कर दी। फिर से प्रयास करें।");
+    throw error;
+   }
+
+   if (result.access_token) {
+    accessToken = result.access_token;
+    refreshToken = result.refresh_token || "";
+    tokenExpiresAt = Date.now() + (Number(result.expires_in || 28800) * 1000);
+    saveSession();
+    $("loginPanel").classList.add("hidden");
+    $("managerPanel").classList.remove("hidden");
+    $("logoutBtn").classList.remove("hidden");
+    $("deviceBox").classList.add("hidden");
+    await loadRepository();
+    return;
+   }
+  }
+  throw new Error("Verification Code की अवधि समाप्त हो गई। Login दोबारा शुरू करें।");
+ } catch (error) {
+  showLoginMessage("Login असफल: " + error.message, "error");
+ } finally {
+  loginInProgress = false;
+  $("startLogin").disabled = false;
+ }
+}
+
+async function loadRepository() {
+ try {
+  showMainMessage("GitHub Repository की फाइलें लोड हो रही हैं…");
+  const data = await githubApi(`/repos/${OWNER}/${REPO}/git/trees/${encodeURIComponent(BRANCH)}?recursive=1`);
+  if (data.truncated) throw new Error("Repository tree बहुत बड़ी है; GitHub ने सूची अधूरी लौटाई।");
+  tree = (data.tree || []).filter(item => item.type === "blob");
+  const user = await githubApi("/user");
+  $("accountInfo").textContent = "Login: " + user.login + " · Repository: " + OWNER + "/" + REPO + " · Branch: " + BRANCH;
+  renderRepository();
+  showMainMessage("Repository सफलतापूर्वक लोड हुई। कुल " + tree.length + " फाइलें मिलीं।");
+ } catch (error) {
+  showMainMessage(error.message, "error");
+ }
+}
+
+function renderRepository() {
+ const prefix = currentPath ? currentPath + "/" : "";
+ $("breadcrumb").textContent = "/" + currentPath;
+ const directories = new Set();
+ const files = [];
+
+ tree.forEach(item => {
+  if (!item.path.startsWith(prefix)) return;
+  const remainder = item.path.slice(prefix.length);
+  if (!remainder) return;
+  const slash = remainder.indexOf("/");
+  if (slash >= 0) directories.add(remainder.slice(0, slash));
+  else files.push(item);
+ });
+
+ const folderList = $("folderList");
+ folderList.innerHTML = "";
+ if (currentPath) {
+  const up = document.createElement("button");
+  up.type = "button";
+  up.className = "secondary";
+  up.textContent = "⬆ ऊपर जाएँ";
+  up.onclick = () => {
+   currentPath = currentPath.split("/").slice(0, -1).join("/");
+   renderRepository();
+  };
+  folderList.append(up);
+ }
+
+ [...directories].sort((a,b) => a.localeCompare(b)).forEach(name => {
+  const path = prefix + name;
+  const wrap = document.createElement("div");
+  wrap.className = "folderitem";
+  const open = document.createElement("button");
+  open.type = "button";
+  open.className = "open-folder";
+  open.textContent = "📁 " + name;
+  open.onclick = () => { currentPath = path; renderRepository(); };
+  const actions = document.createElement("div");
+  actions.className = "file-actions";
+  [["Rename","rename"],["Copy","copy"],["Move","move"],["Delete","delete"]].forEach(([label, action]) => {
+   const button = document.createElement("button");
+   button.type = "button";
+   button.className = action === "delete" ? "danger" : "secondary";
+   button.textContent = label;
+   button.onclick = () => folderAction(action, path);
+   actions.append(button);
+  });
+  wrap.append(open, actions);
+  folderList.append(wrap);
+ });
+
+ const fileList = $("fileList");
+ fileList.innerHTML = "";
+ files.sort((a,b) => a.path.localeCompare(b.path)).forEach(file => {
+  const row = document.createElement("tr");
+  const name = document.createElement("td");
+  const size = document.createElement("td");
+  const actions = document.createElement("td");
+  name.textContent = "📄 " + file.path.slice(prefix.length);
+  size.textContent = readableSize(file.size || 0);
+  actions.className = "file-actions";
+  [["Rename","rename"],["Copy","copy"],["Move","move"],["Delete","delete"]].forEach(([label, action]) => {
+   const button = document.createElement("button");
+   button.type = "button";
+   button.className = action === "delete" ? "danger" : "secondary";
+   button.textContent = label;
+   button.onclick = () => fileAction(action, file.path);
+   actions.append(button);
+  });
+  row.append(name, size, actions);
+  fileList.append(row);
+ });
+
+ if (!directories.size && !files.length) {
+  const row = document.createElement("tr");
+  const cell = document.createElement("td");
+  cell.colSpan = 3;
+  cell.textContent = "इस फोल्डर में कोई फाइल नहीं है।";
+  row.append(cell);
+  fileList.append(row);
+ }
+}
+
+async function getFileInfo(path) {
+ return githubApi(`/repos/${OWNER}/${REPO}/contents/${encodePath(path)}?ref=${encodeURIComponent(BRANCH)}`);
+}
+async function getFileBase64(path) {
+ const info = await getFileInfo(path);
+ if (info.type !== "file") throw new Error("चुना गया Path फाइल नहीं है।");
+ if (info.content) return { info, content: info.content.replace(/\s/g, "") };
+ const blob = await githubApi(`/repos/${OWNER}/${REPO}/git/blobs/${info.sha}`);
+ if (!blob.content) throw new Error("GitHub से फाइल का Base64 डेटा नहीं मिला।");
+ return { info, content: blob.content.replace(/\s/g, "") };
+}
+async function putFile(path, content, message, sha) {
+ const body = { message, content, branch: BRANCH };
+ if (sha) body.sha = sha;
+ return githubApi(`/repos/${OWNER}/${REPO}/contents/${encodePath(path)}`, {
+  method: "PUT",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify(body)
+ });
+}
+async function deleteFile(path, sha, message) {
+ return githubApi(`/repos/${OWNER}/${REPO}/contents/${encodePath(path)}`, {
+  method: "DELETE",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ message: message || ("Delete " + path), sha, branch: BRANCH })
+ });
+}
+async function destinationExists(path) {
+ try {
+  await getFileInfo(path);
+  return true;
+ } catch (error) {
+  if (error.message.includes("404")) return false;
+  // GitHub commonly returns "Not Found" for a missing Contents API path.
+  if (error.message.toLowerCase().includes("not found")) return false;
+  throw error;
+ }
+}
+
+async function fileAction(action, path) {
+ try {
+  const source = await getFileBase64(path);
+  if (action === "delete") {
+   if (!confirm("क्या यह फाइल स्थायी रूप से हटानी है?\n" + path)) return;
+   await deleteFile(path, source.info.sha);
+   showMainMessage("फाइल Delete हो गई: " + path);
+   await loadRepository();
+   return;
+  }
+
+  const parent = path.split("/").slice(0, -1).join("/");
+  const oldName = path.split("/").pop();
+  let destination = prompt(
+   action === "rename" ? "नया फाइल नाम लिखें:" : "नई जगह/नया फाइल Path लिखें:",
+   action === "rename" ? oldName : ((parent ? parent + "/" : "") + (action === "copy" ? "copy-" : "") + oldName)
+  );
+  if (!destination) return;
+  destination = destination.trim().replace(/^\/+/, "");
+  if (action === "rename") destination = (parent ? parent + "/" : "") + cleanName(destination);
+  else destination = destination.split("/").map(cleanName).join("/");
+  if (!destination || destination === path) return;
+  if (await destinationExists(destination)) throw new Error("इस नाम की फाइल पहले से मौजूद है।");
+
+  await putFile(destination, source.content, action + " " + path);
+  if (action !== "copy") await deleteFile(path, source.info.sha, "Move/Rename " + path);
+  showMainMessage(action + " सफल: " + destination);
+  await loadRepository();
+ } catch (error) {
+  showMainMessage(error.message, "error");
+ }
+}
+
+async function folderAction(action, path) {
+ try {
+  const members = tree.filter(item => item.path.startsWith(path + "/"));
+  if (!members.length) throw new Error("यह फोल्डर खाली है या उसमें GitHub पर कोई फाइल नहीं है।");
+  if (action === "delete" && !confirm("इस फोल्डर की " + members.length + " फाइलें स्थायी रूप से हटेंगी। जारी रखें?\n" + path)) return;
+
+  let destination = "";
+  if (action !== "delete") {
+   const parent = path.split("/").slice(0, -1).join("/");
+   const oldName = path.split("/").pop();
+   const defaultName = action === "rename" ? oldName : oldName + "-copy";
+   destination = prompt("नया Folder Path लिखें:", (parent ? parent + "/" : "") + defaultName);
+   if (!destination) return;
+   destination = destination.trim().replace(/^\/+|\/+$/g, "");
+   if (!destination || destination === path) return;
+   if (tree.some(item => item.path === destination || item.path.startsWith(destination + "/"))) {
+    throw new Error("इस नाम का फोल्डर/फाइल पहले से मौजूद है।");
+   }
+  }
+
+  for (let i = 0; i < members.length; i++) {
+   const item = members[i];
+   if (action === "delete") {
+    const data = await getFileInfo(item.path);
+    await deleteFile(item.path, data.sha, "Delete folder " + path);
+   } else {
+    const source = await getFileBase64(item.path);
+    const relative = item.path.slice(path.length + 1);
+    await putFile(destination + "/" + relative, source.content, action + " folder " + path);
+    if (action === "move" || action === "rename") {
+     await deleteFile(item.path, source.info.sha, "Move folder " + path);
+    }
+   }
+   updateProgress(i + 1, members.length, (i + 1) + "/" + members.length + " फाइलें " + action + " हो रही हैं");
+  }
+  showMainMessage("Folder " + action + " सफल: " + path);
+  await loadRepository();
+ } catch (error) {
+  showMainMessage(error.message, "error");
+ }
+}
+
+async function createFolder() {
+ const name = prompt("नए फोल्डर का नाम लिखें:");
+ if (!name) return;
+ const safe = cleanName(name).replace(/^\/+|\/+$/g, "");
+ if (!safe || safe.includes("/")) {
+  showMainMessage("कृपया एक ही फोल्डर का सही नाम लिखें।", "error");
+  return;
+ }
+ const path = (currentPath ? currentPath + "/" : "") + safe + "/.gitkeep";
+ try {
+  if (await destinationExists(path)) throw new Error("यह फोल्डर पहले से मौजूद है।");
+  await putFile(path, btoa("\n"), "Create folder " + safe);
+  showMainMessage("नया फोल्डर बन गया: " + safe);
+  await loadRepository();
+ } catch (error) {
+  showMainMessage(error.message, "error");
+ }
+}
+
+async function uploadFiles(fileList) {
+ const files = Array.from(fileList || []);
+ if (!files.length) return;
+ let completed = 0;
+ for (const file of files) {
+  const path = (currentPath ? currentPath + "/" : "") + cleanName(file.name);
+  try {
+   if (file.size > MAX_UPLOAD_BYTES) {
+    throw new Error("यह फाइल 50 MB से बड़ी है। इस पेज से 50 MB तक की फाइल अपलोड करें।");
+   }
+   let existingSha;
+   try {
+    const existing = await getFileInfo(path);
+    if (!confirm(file.name + " पहले से मौजूद है। क्या Replace करना है?")) {
+     completed++;
+     updateProgress(completed, files.length, completed + "/" + files.length + " फाइलें प्रोसेस हुईं");
+     continue;
+    }
+    existingSha = existing.sha;
+   } catch (error) {
+    if (!error.message.toLowerCase().includes("not found") && !error.message.includes("404")) throw error;
+   }
+
+   const bytes = new Uint8Array(await file.arrayBuffer());
+   const content = base64FromBytes(bytes);
+   await putFile(path, content, "Upload " + path, existingSha);
+   completed++;
+   updateProgress(completed, files.length, completed + "/" + files.length + " अपलोड: " + file.name);
+  } catch (error) {
+   showMainMessage(file.name + " अपलोड नहीं हुई: " + error.message, "error");
+  }
+ }
+ $("fileInput").value = "";
  await loadRepository();
+ updateProgress(completed, files.length, "अपलोड प्रक्रिया पूरी हुई।");
 }
-async function login(){
- const entered=$("tokenInput").value.trim();
- if(entered)token=entered;
- if(!token){message("loginStatus","पहले Personal Access Token डालें।","error");return;}
- $("loginBtn").disabled=true;message("loginStatus","Token जाँचा जा रहा है…");
- try{await validateAndOpen();localStorage.setItem(KEY,token);$("tokenInput").value="";message("mainStatus","Login सफल। Token इस ब्राउज़र में सेव है।");}
- catch(e){token="";message("loginStatus","Login असफल: "+e.message,"error");}
- finally{$("loginBtn").disabled=false;}
-}
-function logout(){
- if(!confirm("इस ब्राउज़र से सेव Token हटाना है?"))return;
- token="";tree=[];currentPath="";localStorage.removeItem(KEY);
- $("managerPanel").classList.add("hidden");$("logoutBtn").classList.add("hidden");$("loginPanel").classList.remove("hidden");
- message("loginStatus","Token इस ब्राउज़र से हटा दिया गया।");
-}
-async function loadRepository(){
- try{
-  message("mainStatus","Repository फाइलें लोड हो रही हैं…");
-  const d=await api(`/repos/${OWNER}/${REPO}/git/trees/${encodeURIComponent(BRANCH)}?recursive=1`);
-  if(d.truncated)throw new Error("Repository बहुत बड़ी है; GitHub ने सूची अधूरी दी।");
-  tree=(d.tree||[]).filter(x=>x.type==="blob");
-  if(currentPath && !tree.some(x=>x.path.startsWith(currentPath+"/")))currentPath="";
-  render();message("mainStatus","Repository लोड हो गई। कुल "+tree.length+" फाइलें।");
- }catch(e){message("mainStatus",e.message,"error");}
-}
-function actionButton(label,action,fn){
- const b=document.createElement("button");b.type="button";b.textContent=label;b.className=action==="delete"?"danger":"secondary";b.onclick=fn;return b;
-}
-function render(){
- const prefix=currentPath?currentPath+"/":"";
- $("breadcrumb").textContent="/"+currentPath;
- const dirs=new Set(),files=[];
- tree.forEach(x=>{if(!x.path.startsWith(prefix))return;const rest=x.path.slice(prefix.length);if(!rest)return;const n=rest.indexOf("/");if(n>=0)dirs.add(rest.slice(0,n));else files.push(x);});
- const fl=$("folderList");fl.innerHTML="";
- if(currentPath){const up=document.createElement("button");up.className="secondary";up.textContent="⬆ ऊपर जाएँ";up.onclick=()=>{currentPath=currentPath.split("/").slice(0,-1).join("/");render();};fl.append(up);}
- [...dirs].sort().forEach(name=>{
-  const path=prefix+name,wrap=document.createElement("div");wrap.className="folderitem";
-  const open=document.createElement("button");open.className="open-folder";open.textContent="📁 "+name;open.onclick=()=>{currentPath=path;render();};
-  const acts=document.createElement("div");acts.className="file-actions";
-  [["Rename","rename"],["Copy","copy"],["Move","move"],["Delete","delete"]].forEach(([label,a])=>acts.append(actionButton(label,a,()=>folderAction(a,path))));
-  wrap.append(open,acts);fl.append(wrap);
- });
- const tbody=$("fileList");tbody.innerHTML="";
- files.sort((a,b)=>a.path.localeCompare(b.path)).forEach(f=>{
-  const tr=document.createElement("tr"),n=document.createElement("td"),s=document.createElement("td"),a=document.createElement("td");
-  n.textContent="📄 "+f.path.slice(prefix.length);s.textContent=sizeText(f.size||0);a.className="file-actions";
-  [["Rename","rename"],["Copy","copy"],["Move","move"],["Delete","delete"]].forEach(([label,act])=>a.append(actionButton(label,act,()=>fileAction(act,f.path))));
-  tr.append(n,s,a);tbody.append(tr);
- });
- if(!dirs.size&&!files.length){const tr=document.createElement("tr"),td=document.createElement("td");td.colSpan=3;td.textContent="इस फोल्डर में कोई फाइल नहीं है।";tr.append(td);tbody.append(tr);}
-}
-async function fileAction(action,path){
- try{
-  const src=await getFile(path);
-  if(action==="delete"){if(!confirm("फाइल स्थायी रूप से हटाएँ?\n"+path))return;await removeFile(path,src.info.sha,"Delete "+path);await loadRepository();return;}
-  const parent=path.split("/").slice(0,-1).join("/"),old=path.split("/").pop();
-  let dest=prompt(action==="rename"?"नया फाइल नाम लिखें:":"नई जगह सहित पूरा फाइल Path लिखें:",action==="rename"?old:(parent?parent+"/":"")+(action==="copy"?"copy-":"")+old);
-  if(!dest)return;dest=dest.trim().replace(/^\/+/,"");
-  dest=action==="rename"?(parent?parent+"/":"")+safeName(dest):dest.split("/").map(safeName).join("/");
-  if(!dest||dest===path)return;if(await exists(dest))throw new Error("इस नाम की फाइल पहले से मौजूद है।");
-  await putFile(dest,src.content,action+" "+path);
-  if(action!=="copy")await removeFile(path,src.info.sha,"Move/Rename "+path);
-  await loadRepository();message("mainStatus",action+" सफल: "+dest);
- }catch(e){message("mainStatus",e.message,"error");}
-}
-async function folderAction(action,path){
- try{
-  const members=tree.filter(x=>x.path.startsWith(path+"/"));if(!members.length)throw new Error("फोल्डर खाली है या उसमें tracked फाइल नहीं है।");
-  if(action==="delete"&&!confirm(path+" के अंदर की "+members.length+" फाइलें स्थायी रूप से हटेंगी।"))return;
-  let dest="";
-  if(action!=="delete"){
-   const parent=path.split("/").slice(0,-1).join("/"),name=path.split("/").pop();
-   dest=prompt("नया Folder Path लिखें:",(parent?parent+"/":"")+(action==="rename"?name:name+"-copy"));
-   if(!dest)return;dest=dest.trim().replace(/^\/+|\/+$/g,"");
-   if(!dest||dest===path)return;
-   if(tree.some(x=>x.path===dest||x.path.startsWith(dest+"/")))throw new Error("यह फोल्डर/Path पहले से मौजूद है।");
-   if(dest.startsWith(path+"/"))throw new Error("फोल्डर को अपने ही अंदर Move/Copy नहीं कर सकते।");
-  }
-  for(let i=0;i<members.length;i++){
-   const item=members[i];
-   if(action==="delete"){const info=await api(`/repos/${OWNER}/${REPO}/contents/${encPath(item.path)}?ref=${encodeURIComponent(BRANCH)}`);await removeFile(item.path,info.sha,"Delete folder "+path);}
-   else{const src=await getFile(item.path),relative=item.path.slice(path.length+1);await putFile(dest+"/"+relative,src.content,action+" folder "+path);if(action!=="copy")await removeFile(item.path,src.info.sha,"Move folder "+path);}
-   progress(i+1,members.length,(i+1)+"/"+members.length+" फाइलें प्रोसेस हुईं");
-  }
-  await loadRepository();message("mainStatus","Folder "+action+" सफल: "+path);
- }catch(e){message("mainStatus",e.message,"error");}
-}
-async function createFolder(){
- const name=prompt("नए फोल्डर का नाम लिखें:");if(!name)return;
- const clean=safeName(name).replace(/^\/+|\/+$/g,"");if(!clean||clean.includes("/")){message("mainStatus","एक ही फोल्डर का नाम लिखें।","error");return;}
- const path=(currentPath?currentPath+"/":"")+clean+"/.gitkeep";
- try{if(await exists(path))throw new Error("फोल्डर पहले से मौजूद है।");await putFile(path,btoa("\n"),"Create folder "+clean);await loadRepository();}
- catch(e){message("mainStatus",e.message,"error");}
-}
-async function uploadFiles(list){
- const files=Array.from(list||[]);if(!files.length)return;
- let done=0,failed=0;
- for(const file of files){
-  const path=(currentPath?currentPath+"/":"")+safeName(file.name);
-  try{
-   if(file.size>MAX_FILE)throw new Error("50 MB से बड़ी फाइल समर्थित नहीं है।");
-   let sha;
-   if(await exists(path)){if(!confirm(file.name+" पहले से है। Replace करें?")){done++;continue;}sha=(await api(`/repos/${OWNER}/${REPO}/contents/${encPath(path)}?ref=${encodeURIComponent(BRANCH)}`)).sha;}
-   const bytes=new Uint8Array(await file.arrayBuffer());await putFile(path,bytesToB64(bytes),"Upload "+path,sha);
-   done++;progress(done,files.length,done+"/"+files.length+" अपलोड हुईं");
-  }catch(e){failed++;message("mainStatus",file.name+": "+e.message,"error");}
- }
- $("fileInput").value="";await loadRepository();message("mainStatus","अपलोड पूरा। सफल: "+done+" · असफल: "+failed,failed?"warn":"");
-}
-$("loginBtn").onclick=login;
-$("showToken").onclick=()=>{$("tokenInput").type=$("tokenInput").type==="password"?"text":"password";};
-$("logoutBtn").onclick=logout;
-$("refreshBtn").onclick=loadRepository;
-$("newFolderBtn").onclick=createFolder;
-$("uploadBtn").onclick=()=>$("fileInput").click();
-$("fileInput").onchange=e=>uploadFiles(e.target.files);
 
-try{const saved=localStorage.getItem(KEY);if(saved){token=saved;$("loginPanel").classList.add("hidden");$("managerPanel").classList.remove("hidden");$("logoutBtn").classList.remove("hidden");validateAndOpen().catch(e=>{token="";localStorage.removeItem(KEY);$("managerPanel").classList.add("hidden");$("logoutBtn").classList.add("hidden");$("loginPanel").classList.remove("hidden");message("loginStatus","सेव Token काम नहीं कर रहा: "+e.message,"error");});}}catch(e){message("loginStatus","Browser LocalStorage उपलब्ध नहीं है।","error");}
+$("startLogin").addEventListener("click", startDeviceLogin);
+$("logoutBtn").addEventListener("click", () => {
+ if (confirm("क्या इस ब्राउज़र से GitHub Login हटाना है?")) logout();
+});
+$("refreshBtn").addEventListener("click", loadRepository);
+$("newFolderBtn").addEventListener("click", createFolder);
+$("uploadBtn").addEventListener("click", () => $("fileInput").click());
+$("fileInput").addEventListener("change", event => uploadFiles(event.target.files));
+
+restoreSession();
+if (accessToken) {
+ $("loginPanel").classList.add("hidden");
+ $("managerPanel").classList.remove("hidden");
+ $("logoutBtn").classList.remove("hidden");
+ loadRepository();
+}
 })();
 </script>
 </body>
