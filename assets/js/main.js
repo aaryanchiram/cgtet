@@ -498,17 +498,23 @@
       });
     });
 
-    pdfsLoop:
+    
     for (const f of items.filter(x => ext(x.path) === "pdf")) {
-      const canvas = $(target).querySelectorAll(".ebook-cover canvas");
-      // नीचे प्रत्येक कार्ड के canvas को उसके संबंधित PDF से जोड़ें
-      const card = Array.from($(target).querySelectorAll(".ebook-card"))
-        .find(c => c.querySelector(`[data-open-pdf="${CSS.escape(f.path)}"]`));
+      const cards = Array.from(
+        $(target).querySelectorAll(".ebook-card")
+      );
+
+      const card = cards.find(c =>
+        Array.from(c.querySelectorAll("[data-open-pdf]"))
+          .some(btn => btn.dataset.openPdf === f.path)
+      );
+
       if (card) {
         const cv = card.querySelector("canvas");
         if (cv) makeThumbnail(f, cv);
       }
     }
+
   }
 
   function renderMaterials() {
