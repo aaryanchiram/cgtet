@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#123c35">
+  <title>CGTET Digital Study Portal</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="./"><span class="brand-mark">CG</span><span><b>CGTET</b><small>Digital Study Portal</small></span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="मेन्यू">☰</button>
+  <nav id="nav"><a href="#home">होम</a><a href="#tests">टेस्ट</a><a href="#papers">पुराने प्रश्नपत्र</a><a href="#materials">स्टडी मटेरियल</a></nav>
+</header>
+<main id="home">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">छत्तीसगढ़ शिक्षक पात्रता परीक्षा</span>
+      <h1>तैयारी अब होगी<br><em>और भी आसान।</em></h1>
+      <p>ऑनलाइन मॉक टेस्ट, पुराने प्रश्नपत्र और विषयवार अध्ययन सामग्री — एक ही जगह।</p>
+      <a class="primary-btn" href="#dashboard">अध्ययन शुरू करें <span>→</span></a>
+    </div>
+    <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="book">📚</div><div class="float-card">✦ सीखें · अभ्यास करें · सफल हों</div></div>
+  </section>
+
+  <section class="section" id="dashboard">
+    <div class="section-heading"><div><span class="eyebrow">आपका लर्निंग डैशबोर्ड</span><h2>एक नज़र में सामग्री</h2></div><button class="refresh-btn" id="refreshBtn">↻ स्कैन करें</button></div>
+    <div class="stats">
+      <a class="stat-card stat-test" href="#tests"><span class="stat-icon">✓</span><span class="stat-number" id="testCount">—</span><span class="stat-label">कुल टेस्ट</span><small>ऑनलाइन अभ्यास</small></a>
+      <a class="stat-card stat-paper" href="#papers"><span class="stat-icon">▤</span><span class="stat-number" id="paperCount">—</span><span class="stat-label">पुराने प्रश्नपत्र</span><small>वर्षवार संग्रह</small></a>
+      <a class="stat-card stat-study" href="#materials"><span class="stat-icon">▣</span><span class="stat-number" id="materialCount">—</span><span class="stat-label">स्टडी मटेरियल</span><small>Books और Notes</small></a>
+    </div>
+    <p class="scan-status" id="scanStatus" role="status">GitHub Repository से सामग्री खोजी जा रही है…</p>
+  </section>
+
+  <section class="section content-section" id="tests">
+    <div class="section-heading"><div><span class="eyebrow">PRACTICE ZONE</span><h2>ऑनलाइन टेस्ट</h2><p>tests/ फोल्डर में उपलब्ध HTML टेस्ट</p></div></div>
+    <div id="testsList" class="item-grid"><div class="empty">टेस्ट लोड हो रहे हैं…</div></div>
+  </section>
+
+  <section class="section content-section" id="papers">
+    <div class="section-heading"><div><span class="eyebrow">PREVIOUS YEAR PAPERS</span><h2>पुराने प्रश्नपत्र</h2><p>वर्ष और पेपर के अनुसार व्यवस्थित</p></div></div>
+    <div id="papersList" class="folder-groups"><div class="empty">प्रश्नपत्र लोड हो रहे हैं…</div></div>
+  </section>
+
+  <section class="section content-section" id="materials">
+    <div class="section-heading"><div><span class="eyebrow">DIGITAL LIBRARY</span><h2>स्टडी मटेरियल</h2><p>विषयवार पुस्तकें, नोट्स और चित्र</p></div></div>
+    <div class="material-tabs"><button class="tab active" data-kind="books">📚 Books</button><button class="tab" data-kind="notes">📝 Notes</button></div>
+    <div id="materialsList" class="folder-groups"><div class="empty">अध्ययन सामग्री लोड हो रही है…</div></div>
+  </section>
+  <footer><b>CGTET Digital Study Portal</b><span>अध्ययन • अभ्यास • सफलता</span><small id="lastScan">ऑटो-स्कैन: प्रतीक्षारत</small></footer>
+</main>
+<script src="assets/js/config.js"></script>
+<script src="assets/js/scanner.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
